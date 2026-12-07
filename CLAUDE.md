@@ -34,9 +34,12 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
 - **El inglés tiene que estar listo antes del reel 14** (el primer reel en inglés, de *Awakening*).
 - **No se nombra a Xavier Moreno** como autor en los textos de promoción, pero tampoco se dice que el libro es solo de
   Michael.
-- **Bio (Michael, 06/12/2026): «Creo libros, audiolibros y cursos»**, sin atarse a las habilidades blandas (algún día
-  hará un curso para crear libros y audiolibros). Se quitó la frase en dorado «Lo que la IA no puede programar»
-  (`marca` es opcional en `datos.json`).
+- **Bio (Michael, 06/12/2026): «Creador digital: libros, audiolibros y cursos»** (inglés: «Digital creator: books and
+  audiobooks»). «Creador digital» porque también crea contenido (reels y videos, por eso las redes van abajo); sin
+  atarse a las habilidades blandas (algún día hará un curso para crear libros y audiolibros). La misma frase abre el
+  título de la pestaña y la descripción para Google. Se quitó la frase en dorado «Lo que la IA no puede programar»
+  (`marca` es opcional en `datos.json`). **Donde no hay curso** (inglés y los otros seis, por ahora), la bio no los
+  nombra; cuando haya curso en ese idioma, se suman.
 - **Biografía de las redes** (cuando la página esté publicada): la misma bio con 👇, con el enlace corto `michael7x.s.gy/links` apuntando aquí.
 
 ## Enlaces que ya están
@@ -46,10 +49,13 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
 - *El Despertar* en Amazon: español https://www.amazon.com/dp/B0GS4JXDPN · inglés (*Awakening*)
   https://www.amazon.com/dp/B0GHPF631P
 - Audiolibro de *El Despertar* en Spotify (español): https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL
+- Audiolibro de *Awakening* en Spotify (inglés): https://open.spotify.com/show/71pAfDkgS1WhuRM6AoUtTM
 - Telegram: https://t.me/michael77x, el perfil personal de Michael y no un canal (decidió que lo contacten por ahí;
   para lo personal usa WhatsApp).
 - Redes: las de `datos.json`.
 
-**Faltan (los pasa Michael):** para el inglés, el
-audiolibro de *Awakening* si existe. Portadas de los otros idiomas: en `habilidades_blandas/libros/el_despertar/`
-(`portada_eng`, `por`, `fra`, `ger`, `ita`; faltan japonés y holandés).
+**Faltan (los pasa Michael):** los enlaces de Amazon de los otros seis idiomas.
+
+**Portadas de *El Despertar* en los 8 idiomas** (1600×2400):
+`C:\Users\micha\visual-studio-code\el_despertar_esp\libro_1\portadas\v3-amazon\portada_<eng|esp|por|fra|ger|ita|jpn|nld>.jpg`.
+En `img/` van reducidas a 320×480 (como `img/awakening.jpg`).

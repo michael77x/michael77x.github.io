@@ -93,7 +93,7 @@ def pagina(cod, L):
             chips.append(f'<a class="idioma" href="{prefijo}{D["idiomas"][c]["ruta"].lstrip("/")}" hreflang="{c}" lang="{c}">{nombre}</a>')
         else:
             chips.append(f'<span class="idioma pronto-idioma" lang="{c}">{nombre}</span>')
-    selector = '<nav class="idiomas" aria-label="Idiomas">' + "".join(chips) + "</nav>"
+    selector = f'<nav class="idiomas" aria-label="{escape(L.get("etiqueta_idiomas", "Idiomas"))}">' + "".join(chips) + "</nav>"
     ld = {
         "@context": "https://schema.org", "@type": "Person", "name": D["nombre"], "url": url,
         "image": SITIO + "/" + D["foto"], "description": L["bio"],

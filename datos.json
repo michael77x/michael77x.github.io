@@ -73,12 +73,12 @@
   "idiomas": {
     "es": {
       "ruta": "/",
-      "titulo": "Michael Rodríguez · Libros, audiolibros y cursos",
-      "descripcion": "Creo libros, audiolibros y cursos. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
-      "bio": "Creo libros, audiolibros y cursos",
+      "titulo": "Michael Rodríguez · Creador digital: libros, audiolibros y cursos",
+      "descripcion": "Creador digital: libros, audiolibros y cursos. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
+      "bio": "Creador digital: libros, audiolibros y cursos",
       "seccion_cursos": "Cursos",
       "seccion_libros": "Libros",
-      "seccion_redes": "Sígueme",
+      "seccion_redes": "Mis videos y redes",
       "pronto": "pronto",
       "cursos": [
         {
@@ -112,6 +112,36 @@
             {
               "texto": "Audiolibro en Spotify",
               "url": "https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL"
+            }
+          ]
+        }
+      ],
+      "etiqueta_idiomas": "Idiomas"
+    },
+    "en": {
+      "ruta": "/en/",
+      "titulo": "Michael Rodríguez · Digital creator: books and audiobooks",
+      "descripcion": "Digital creator: books and audiobooks. Awakening: Dying was just the beginning, as a book and an audiobook.",
+      "bio": "Digital creator: books and audiobooks",
+      "etiqueta_idiomas": "Languages",
+      "seccion_cursos": "Courses",
+      "seccion_libros": "Books",
+      "seccion_redes": "My videos and socials",
+      "pronto": "soon",
+      "libros": [
+        {
+          "titulo": "Awakening",
+          "texto": "Dying was just the beginning. Book and audiobook.",
+          "imagen": "img/awakening.jpg",
+          "botones": [
+            {
+              "texto": "Book on Amazon",
+              "url": "https://www.amazon.com/dp/B0GHPF631P",
+              "principal": true
+            },
+            {
+              "texto": "Audiobook on Spotify",
+              "url": "https://open.spotify.com/show/71pAfDkgS1WhuRM6AoUtTM"
             }
           ]
         }
