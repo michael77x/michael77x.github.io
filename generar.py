@@ -99,6 +99,8 @@ def pagina(cod, L):
         "image": SITIO + "/" + D["foto"], "description": L["bio"],
         "sameAs": [r["url"] for r in D["redes"] if r["url"]],
     }
+    # La frase de marca es opcional (quitada en español el 06/12/2026).
+    marca = f'<p class="marca">{escape(L["marca"])}</p>\n' if L.get("marca") else ""
     secciones = ""
     if L.get("cursos"):
         secciones += f'<h2>{escape(L["seccion_cursos"])}</h2>\n{items(L["cursos"], L["pronto"], prefijo)}\n'
@@ -130,8 +132,7 @@ def pagina(cod, L):
 <h1>{escape(D["nombre"])}</h1>
 {selector}
 <p class="bio">{escape(L["bio"])}</p>
-<p class="marca">{escape(L["marca"])}</p>
-</header>
+{marca}</header>
 {secciones}<h2>{escape(L["seccion_redes"])}</h2>
 <div class="redes">{redes}</div>
 <footer>© {escape(D["nombre"])}</footer>

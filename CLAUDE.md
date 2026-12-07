@@ -18,7 +18,7 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
 ## Decisiones de la página (hasta el 06/12/2026)
 
 - **Paleta 1, «azul marino y dorado»:** fondo claro (#f4f6fa), texto azul marino (#14213d), dorado (#b8892b) solo para lo
-  de Michael (borde de la foto y «Lo que la IA no puede programar»). Lo de antes (naranja sobre oscuro) se descartó
+  de Michael (el borde de la foto). Lo de antes (naranja sobre oscuro) se descartó
   por parecerse a Claude.
 - **Cada botón lleva el color de su marca** (Hotmart naranja, Udemy morado, Amazon amarillo, Spotify verde, Telegram
   celeste, YouTube rojo, Instagram su degradado, Facebook y LinkedIn azul, TikTok, X y Threads negro): `MARCAS` en
@@ -34,8 +34,10 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
 - **El inglés tiene que estar listo antes del reel 14** (el primer reel en inglés, de *Awakening*).
 - **No se nombra a Xavier Moreno** como autor en los textos de promoción, pero tampoco se dice que el libro es solo de
   Michael.
-- **Biografía de las redes** (cuando la página esté publicada): «Creador de libros y de cursos de habilidades blandas
-  👇», con el enlace corto `michael7x.s.gy/links` apuntando aquí.
+- **Bio (Michael, 06/12/2026): «Creo libros, audiolibros y cursos»**, sin atarse a las habilidades blandas (algún día
+  hará un curso para crear libros y audiolibros). Se quitó la frase en dorado «Lo que la IA no puede programar»
+  (`marca` es opcional en `datos.json`).
+- **Biografía de las redes** (cuando la página esté publicada): la misma bio con 👇, con el enlace corto `michael7x.s.gy/links` apuntando aquí.
 
 ## Enlaces que ya están
 

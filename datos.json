@@ -73,10 +73,9 @@
   "idiomas": {
     "es": {
       "ruta": "/",
-      "titulo": "Michael Rodríguez · Libros y cursos de habilidades blandas",
-      "descripcion": "Creador de libros y de cursos de habilidades blandas. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
-      "bio": "Creador de libros y de cursos de habilidades blandas",
-      "marca": "Lo que la IA no puede programar",
+      "titulo": "Michael Rodríguez · Libros, audiolibros y cursos",
+      "descripcion": "Creo libros, audiolibros y cursos. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
+      "bio": "Creo libros, audiolibros y cursos",
       "seccion_cursos": "Cursos",
       "seccion_libros": "Libros",
       "seccion_redes": "Sígueme",
@@ -84,7 +83,7 @@
       "cursos": [
         {
           "titulo": "Habilidades blandas para desarrolladores en la era de la IA",
-          "texto": "20 clases cortas, cada una con un reto práctico.",
+          "texto": "Comunicación, liderazgo y empatía para crecer como desarrollador.",
           "imagen": "img/curso.jpg",
           "botones": [
             {
