@@ -148,6 +148,162 @@
         }
       ],
       "locale": "en_US"
+    },
+    "pt": {
+      "ruta": "/pt/",
+      "locale": "pt_BR",
+      "titulo": "Michael Rodríguez · Criador digital: livros",
+      "descripcion": "Criador digital: livros. O Despertar: Morrer foi apenas o começo (Saga O Despertar · Livro 1).",
+      "bio": "Criador digital: livros",
+      "etiqueta_idiomas": "Idiomas",
+      "seccion_cursos": "",
+      "seccion_libros": "Livros",
+      "seccion_redes": "Meus vídeos e redes",
+      "pronto": "em breve",
+      "libros": [
+        {
+          "titulo": "O Despertar",
+          "texto": "Morrer foi apenas o começo.",
+          "imagen": "img/o-despertar.jpg",
+          "botones": [
+            {
+              "texto": "Livro na Amazon",
+              "url": "https://www.amazon.com.br/dp/B0GXCGF3BH",
+              "principal": true
+            }
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "ruta": "/fr/",
+      "locale": "fr_FR",
+      "titulo": "Michael Rodríguez · Créateur numérique : livres",
+      "descripcion": "Créateur numérique : livres. L'Éveil : Mourir n'était que le début (Saga L'Éveil · Tome 1).",
+      "bio": "Créateur numérique : livres",
+      "etiqueta_idiomas": "Langues",
+      "seccion_cursos": "",
+      "seccion_libros": "Livres",
+      "seccion_redes": "Mes vidéos et réseaux",
+      "pronto": "bientôt",
+      "libros": [
+        {
+          "titulo": "L'Éveil",
+          "texto": "Mourir n'était que le début.",
+          "imagen": "img/l-eveil.jpg",
+          "botones": [
+            {
+              "texto": "Livre sur Amazon",
+              "url": "https://www.amazon.fr/dp/B0GY6893DR",
+              "principal": true
+            }
+          ]
+        }
+      ]
+    },
+    "de": {
+      "ruta": "/de/",
+      "locale": "de_DE",
+      "titulo": "Michael Rodríguez · Digital Creator: Bücher",
+      "descripcion": "Digital Creator: Bücher. Das Erwachen: Sterben war erst der Anfang (Reihe Das Erwachen · Band 1).",
+      "bio": "Digital Creator: Bücher",
+      "etiqueta_idiomas": "Sprachen",
+      "seccion_cursos": "",
+      "seccion_libros": "Bücher",
+      "seccion_redes": "Meine Videos und Kanäle",
+      "pronto": "bald",
+      "libros": [
+        {
+          "titulo": "Das Erwachen",
+          "texto": "Sterben war erst der Anfang.",
+          "imagen": "img/das-erwachen.jpg",
+          "botones": [
+            {
+              "texto": "Buch bei Amazon",
+              "url": "https://www.amazon.de/dp/B0GXS8TNW3",
+              "principal": true
+            }
+          ]
+        }
+      ]
+    },
+    "it": {
+      "ruta": "/it/",
+      "locale": "it_IT",
+      "titulo": "Michael Rodríguez · Creatore digitale: libri",
+      "descripcion": "Creatore digitale: libri. Il Risveglio: Morire era solo l'inizio (Saga Il Risveglio · Libro 1).",
+      "bio": "Creatore digitale: libri",
+      "etiqueta_idiomas": "Lingue",
+      "seccion_cursos": "",
+      "seccion_libros": "Libri",
+      "seccion_redes": "I miei video e social",
+      "pronto": "presto",
+      "libros": [
+        {
+          "titulo": "Il Risveglio",
+          "texto": "Morire era solo l'inizio.",
+          "imagen": "img/il-risveglio.jpg",
+          "botones": [
+            {
+              "texto": "Libro su Amazon",
+              "url": "https://www.amazon.it/dp/B0GY5X4JJR",
+              "principal": true
+            }
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "ruta": "/ja/",
+      "locale": "ja_JP",
+      "titulo": "Michael Rodríguez · デジタルクリエイター：本",
+      "descripcion": "デジタルクリエイター：本。覚醒：死は始まりにすぎなかった（『覚醒』シリーズ第1作）。",
+      "bio": "デジタルクリエイター：本",
+      "etiqueta_idiomas": "言語",
+      "seccion_cursos": "",
+      "seccion_libros": "本",
+      "seccion_redes": "動画とSNS",
+      "pronto": "近日公開",
+      "libros": [
+        {
+          "titulo": "覚醒",
+          "texto": "死は始まりにすぎなかった。",
+          "imagen": "img/kakusei.jpg",
+          "botones": [
+            {
+              "texto": "Amazon で見る",
+              "url": "https://www.amazon.co.jp/dp/B0H25CHDBM",
+              "principal": true
+            }
+          ]
+        }
+      ]
+    },
+    "nl": {
+      "ruta": "/nl/",
+      "locale": "nl_NL",
+      "titulo": "Michael Rodríguez · Digitale creator: boeken",
+      "descripcion": "Digitale creator: boeken. Het Ontwaken: Sterven was slechts het begin (Saga Het Ontwaken · Boek 1).",
+      "bio": "Digitale creator: boeken",
+      "etiqueta_idiomas": "Talen",
+      "seccion_cursos": "",
+      "seccion_libros": "Boeken",
+      "seccion_redes": "Mijn video's en socials",
+      "pronto": "binnenkort",
+      "libros": [
+        {
+          "titulo": "Het Ontwaken",
+          "texto": "Sterven was slechts het begin.",
+          "imagen": "img/het-ontwaken.jpg",
+          "botones": [
+            {
+              "texto": "Boek op Amazon",
+              "url": "https://www.amazon.nl/dp/B0H4F972JZ",
+              "principal": true
+            }
+          ]
+        }
+      ]
     }
   }
 }

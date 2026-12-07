@@ -55,7 +55,20 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
   para lo personal usa WhatsApp).
 - Redes: las de `datos.json`.
 
-**Faltan (los pasa Michael):** los enlaces de Amazon de los otros seis idiomas.
+- *El Despertar* en los otros seis idiomas, cada uno en la Amazon de su país (Michael, 06/12/2026: el Kindle se compra
+  en la tienda del país de cada cuenta). Español e inglés se quedan en amazon.com.
+  - Português, *O Despertar*: https://www.amazon.com.br/dp/B0GXCGF3BH
+  - Français, *L'Éveil*: https://www.amazon.fr/dp/B0GY6893DR
+  - Deutsch, *Das Erwachen*: https://www.amazon.de/dp/B0GXS8TNW3
+  - Italiano, *Il Risveglio*: https://www.amazon.it/dp/B0GY5X4JJR
+  - 日本語, *覚醒*: https://www.amazon.co.jp/dp/B0H25CHDBM
+  - Nederlands, *Het Ontwaken*: https://www.amazon.nl/dp/B0H4F972JZ
+
+Títulos, subtítulos y líneas de la saga de cada idioma:
+`C:\Users\micha\visual-studio-code\el_despertar_esp\libro_1\docs_md\inventario_cambio_titulo.md`. Los seis idiomas
+sin audiolibro ni curso dicen solo «Creador digital: libros» en su idioma.
+
+**Faltan:** nada por ahora. Más adelante, *Angustia* y los audiolibros o cursos que salgan en otros idiomas.
 
 **Portadas de *El Despertar* en los 8 idiomas** (1600×2400):
 `C:\Users\micha\visual-studio-code\el_despertar_esp\libro_1\portadas\v3-amazon\portada_<eng|esp|por|fra|ger|ita|jpn|nld>.jpg`.

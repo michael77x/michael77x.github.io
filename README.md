@@ -13,12 +13,28 @@ responsive y con SEO (canonical, hreflang, Open Graph con idioma, JSON-LD con Pe
 
 Un enlace vacío (`"url": ""`) se muestra en gris como «pronto», sin enlace.
 
+## Paleta: «azul marino y dorado»
+
+Está en `CSS`, en `generar.py`.
+
+| Color | Código | Dónde se usa |
+|---|---|---|
+| Fondo claro | `#f4f6fa` | Fondo de la página; trazo del ícono |
+| Azul marino | `#14213d` | Textos, idioma marcado, fondo del ícono |
+| Dorado | `#b8892b` | Solo para lo de Michael: el borde de la foto |
+| Blanco | `#ffffff` | Tarjetas del curso y de los libros |
+| Gris azulado | `#5b6780` | Textos secundarios: descripciones y títulos de sección |
+| Borde suave | `#dde3ee` | Borde de las tarjetas y de los idiomas |
+| Gris claro | `#9aa3b5` | Idiomas que aún no tienen página |
+
+Los botones no siguen la paleta: cada uno lleva el color de su marca (`MARCAS` en `generar.py`).
+
 ## Archivos
 
 | Archivo | Qué es |
 |---|---|
 | `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos y libros |
 | `generar.py` | Genera las páginas desde `datos.json` (no se editan a mano) |
-| `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* y *Awakening* (320×480) |
+| `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* en los 8 idiomas (320×480) |
 | `favicon.png` | El ícono de la marca (la «g» de `habilidades_blandas/marca/logo/icono-perfil.png`) en la paleta de la página: blanco (#f4f6fa) sobre azul marino (#14213d), 64×64 |
 | `apple-touch-icon.png` | El mismo ícono, cuadrado de 180×180, para cuando guardan la página en el iPhone |
