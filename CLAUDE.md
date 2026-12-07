@@ -19,7 +19,8 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
 
 - **Paleta 1, «azul marino y dorado»:** fondo claro (#f4f6fa), texto azul marino (#14213d), dorado (#b8892b) solo para lo
   de Michael (el borde de la foto). Lo de antes (naranja sobre oscuro) se descartó
-  por parecerse a Claude.
+  por parecerse a Claude. **Ícono (favicon y el de iPhone, 06/12/2026): la «g» del logo en blanco (#f4f6fa) sobre azul
+  marino**, no en el naranja del logo original.
 - **Cada botón lleva el color de su marca** (Hotmart naranja, Udemy morado, Amazon amarillo, Spotify verde, Telegram
   celeste, YouTube rojo, Instagram su degradado, Facebook y LinkedIn azul, TikTok, X y Threads negro): `MARCAS` en
   `generar.py`.

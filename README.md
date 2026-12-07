@@ -20,5 +20,5 @@ Un enlace vacío (`"url": ""`) se muestra en gris como «pronto», sin enlace.
 | `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos y libros |
 | `generar.py` | Genera las páginas desde `datos.json` (no se editan a mano) |
 | `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* y *Awakening* (320×480) |
-| `favicon.png` | El ícono de la marca |
-| `apple-touch-icon.png` | El mismo ícono, cuadrado de 180×180, para cuando guardan la página en el iPhone (de `habilidades_blandas/marca/logo/icono-perfil.png`) |
+| `favicon.png` | El ícono de la marca (la «g» de `habilidades_blandas/marca/logo/icono-perfil.png`) en la paleta de la página: blanco (#f4f6fa) sobre azul marino (#14213d), 64×64 |
+| `apple-touch-icon.png` | El mismo ícono, cuadrado de 180×180, para cuando guardan la página en el iPhone |
