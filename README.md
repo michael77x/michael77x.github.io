@@ -13,6 +13,9 @@ responsive y con SEO (canonical, hreflang, Open Graph con idioma, JSON-LD con Pe
 
 Un enlace vacío (`"url": ""`) se muestra en gris como «pronto», sin enlace.
 
+Cada curso o libro puede llevar `"ancla"` (por ejemplo `"despertar"`): queda como `id` de su tarjeta, así que
+`https://michael77x.github.io/#despertar` (o `michael7x.s.gy/links#despertar`) abre la página en esa tarjeta.
+
 ## Paleta: «azul marino y dorado»
 
 Está en `CSS`, en `generar.py`.

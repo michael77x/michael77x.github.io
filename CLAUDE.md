@@ -1,8 +1,9 @@
 # Instrucciones para Claude
 
-Este repositorio es la página de enlaces de Michael Rodríguez (https://michael77x.github.io). Su proyecto principal
-está en `C:\Users\micha\OneDrive\cursos\habilidades_blandas` (curso, reels y redes); ahí, en `REDES.md` («Sitio
-propio» y «Enlaces»), está el plan completo de esta página. Lo que se decida aquí se anota en este repositorio
+Este repositorio es la página de enlaces de Michael Rodríguez (https://michael77x.github.io). El curso está en
+`C:\Users\micha\OneDrive\cursos\habilidades_blandas`; los reels y las redes, en el repositorio **contenido**
+(`C:\Users\micha\OneDrive\cursos\contenido`). Ahí, en `REDES.md`, sección **«Short.io (enlaces cortos)»**, está el
+plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota en este repositorio
 (`README.md` o este archivo), no solo en la memoria.
 
 ## Reglas de Michael
@@ -42,6 +43,14 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
   (`marca` es opcional en `datos.json`). **Donde no hay curso** (inglés y los otros seis, por ahora), la bio no los
   nombra; cuando haya curso en ese idioma, se suman.
 - **Biografía de las redes** (cuando la página esté publicada): la misma bio con 👇, con el enlace corto `michael7x.s.gy/links` apuntando aquí.
+- **Enlaces cortos (Short.io, Michael, 06/12/2026): solo dos.** `michael7x.s.gy/links` → https://michael77x.github.io
+  (español) y `michael7x.s.gy/english` → https://michael77x.github.io/en/ (inglés). Para hablar de un producto se
+  usa un **ancla**: `michael7x.s.gy/links#curso`, `michael7x.s.gy/links#despertar` (y `#angustia` cuando salga).
+- **Anclas:** cada tarjeta lleva `"ancla"` en `datos.json` y `generar.py` la pone como `id` del `<article>`, con
+  `scroll-margin-top` para que no quede pegada al borde. Los mismos ids en todos los idiomas donde exista la tarjeta:
+  `curso` (solo en español) y `despertar` (en los 8). Un libro nuevo lleva su propia `"ancla"` (p. ej. `"angustia"`).
+  Si la tarjeta está al final de una página corta, el navegador baja todo lo que puede y la tarjeta queda visible, pero
+  no arriba del todo (pasa con `#despertar`). **Se deja así** (Michael, 06/12/2026): no se agrega espacio vacío al final.
 
 ## Enlaces que ya están
 

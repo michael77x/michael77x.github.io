@@ -24,7 +24,7 @@ h1{font-size:1.6rem;margin:12px 0 4px}
 .bio{margin:0}
 .marca{margin:6px 0 0;color:var(--acento);font-weight:600;font-size:.95rem}
 h2{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:36px 0 12px}
-.item{display:flex;gap:16px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.item{scroll-margin-top:16px;display:flex;gap:16px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
 .item img{width:96px;height:auto;border-radius:8px;flex:none;align-self:flex-start}
 .item>div{min-width:0}
 .item h3{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
@@ -78,8 +78,10 @@ def items(lista, pronto, prefijo):
     out = []
     for it in lista:
         botones = "".join(boton(b, pronto) for b in it["botones"])
+        # El ancla (p. ej. "curso", "despertar", "angustia") deja enlazar a la tarjeta: michael7x.s.gy/links#despertar
+        ancla = f' id="{escape(it["ancla"])}"' if it.get("ancla") else ""
         out.append(
-            f'<article class="item"><img src="{prefijo}{it["imagen"]}" alt="{escape(it["titulo"])}" '
+            f'<article class="item"{ancla}><img src="{prefijo}{it["imagen"]}" alt="{escape(it["titulo"])}" '
             f'width="96" height="{alto(it["imagen"], 96)}" loading="lazy"><div><h3>{escape(it["titulo"])}</h3><p>{escape(it["texto"])}</p>'
             f'<div class="botones">{botones}</div></div></article>')
     return "\n".join(out)

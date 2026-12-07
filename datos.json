@@ -95,7 +95,8 @@
               "texto": "Ver en Udemy",
               "url": "https://www.udemy.com/course/habilidades-blandas-para-desarrolladores-en-la-era-de-la-ia/"
             }
-          ]
+          ],
+          "ancla": "curso"
         }
       ],
       "libros": [
@@ -113,7 +114,8 @@
               "texto": "Audiolibro en Spotify",
               "url": "https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL"
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ],
       "etiqueta_idiomas": "Idiomas",
@@ -144,7 +146,8 @@
               "texto": "Audiobook on Spotify",
               "url": "https://open.spotify.com/show/71pAfDkgS1WhuRM6AoUtTM"
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ],
       "locale": "en_US"
@@ -171,7 +174,8 @@
               "url": "https://www.amazon.com.br/dp/B0GXCGF3BH",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     },
@@ -197,7 +201,8 @@
               "url": "https://www.amazon.fr/dp/B0GY6893DR",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     },
@@ -223,7 +228,8 @@
               "url": "https://www.amazon.de/dp/B0GXS8TNW3",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     },
@@ -249,7 +255,8 @@
               "url": "https://www.amazon.it/dp/B0GY5X4JJR",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     },
@@ -275,7 +282,8 @@
               "url": "https://www.amazon.co.jp/dp/B0H25CHDBM",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     },
@@ -301,7 +309,8 @@
               "url": "https://www.amazon.nl/dp/B0H4F972JZ",
               "principal": true
             }
-          ]
+          ],
+          "ancla": "despertar"
         }
       ]
     }
