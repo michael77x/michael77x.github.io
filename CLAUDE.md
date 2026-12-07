@@ -33,7 +33,7 @@ propio» y «Enlaces»), está el plan completo de esta página. Lo que se decid
   Sin redirección automática por idioma (mala para el SEO).
 - **El inglés tiene que estar listo antes del reel 14** (el primer reel en inglés, de *Awakening*).
 - **No se nombra a Xavier Moreno** como autor en los textos de promoción, pero tampoco se dice que el libro es solo de
-  Michael.
+  Michael. Por eso, en el JSON-LD los libros van como `workExample` de Michael, sin `author`.
 - **Bio (Michael, 06/12/2026): «Creador digital: libros, audiolibros y cursos»** (inglés: «Digital creator: books and
   audiobooks»). «Creador digital» porque también crea contenido (reels y videos, por eso las redes van abajo); sin
   atarse a las habilidades blandas (algún día hará un curso para crear libros y audiolibros). La misma frase abre el

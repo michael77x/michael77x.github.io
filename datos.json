@@ -116,7 +116,8 @@
           ]
         }
       ],
-      "etiqueta_idiomas": "Idiomas"
+      "etiqueta_idiomas": "Idiomas",
+      "locale": "es_LA"
     },
     "en": {
       "ruta": "/en/",
@@ -145,7 +146,8 @@
             }
           ]
         }
-      ]
+      ],
+      "locale": "en_US"
     }
   }
 }

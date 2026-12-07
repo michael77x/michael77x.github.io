@@ -3,12 +3,12 @@
 Libros y cursos de Michael Rodríguez: https://michael77x.github.io
 
 Página de enlaces propia (en lugar de Linktree) para la biografía de todas las redes. Sin JavaScript, liviana,
-responsive y con SEO (canonical, hreflang, Open Graph, JSON-LD, sitemap).
+responsive y con SEO (canonical, hreflang, Open Graph con idioma, JSON-LD con Person, Book y Course, sitemap).
 
 ## Cómo se actualiza
 
 1. Se cambia `datos.json` (cursos, libros, redes, textos de cada idioma).
-2. `python generar.py` rehace `index.html` (y la carpeta de cada idioma), `sitemap.xml` y `robots.txt`.
+2. `python generar.py` (necesita Pillow: `pip install pillow`, para medir las portadas) rehace `index.html` (y la carpeta de cada idioma), `sitemap.xml` y `robots.txt`.
 3. Commit y push con GitHub Desktop: GitHub Pages lo publica en uno o dos minutos.
 
 Un enlace vacío (`"url": ""`) se muestra en gris como «pronto», sin enlace.
@@ -19,5 +19,6 @@ Un enlace vacío (`"url": ""`) se muestra en gris como «pronto», sin enlace.
 |---|---|
 | `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos y libros |
 | `generar.py` | Genera las páginas desde `datos.json` (no se editan a mano) |
-| `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portada de *El Despertar* |
+| `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* y *Awakening* (320×480) |
 | `favicon.png` | El ícono de la marca |
+| `apple-touch-icon.png` | El mismo ícono, cuadrado de 180×180, para cuando guardan la página en el iPhone (de `habilidades_blandas/marca/logo/icono-perfil.png`) |

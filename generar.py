@@ -7,6 +7,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from PIL import Image
+
 RAIZ = Path(__file__).parent
 D = json.loads((RAIZ / "datos.json").read_text(encoding="utf-8"))
 SITIO = D["sitio"]
@@ -66,13 +68,19 @@ def boton(b, pronto):
     return f'<a class="btn" href="{escape(b["url"])}"{color(b["texto"])} rel="noopener">{escape(b["texto"])}</a>'
 
 
+def alto(imagen, ancho):
+    """Alto de la imagen mostrada a `ancho` px (para que la página no salte mientras carga)."""
+    w, h = Image.open(RAIZ / imagen).size
+    return round(ancho * h / w)
+
+
 def items(lista, pronto, prefijo):
     out = []
     for it in lista:
         botones = "".join(boton(b, pronto) for b in it["botones"])
         out.append(
             f'<article class="item"><img src="{prefijo}{it["imagen"]}" alt="{escape(it["titulo"])}" '
-            f'width="96" loading="lazy"><div><h3>{escape(it["titulo"])}</h3><p>{escape(it["texto"])}</p>'
+            f'width="96" height="{alto(it["imagen"], 96)}" loading="lazy"><div><h3>{escape(it["titulo"])}</h3><p>{escape(it["texto"])}</p>'
             f'<div class="botones">{botones}</div></div></article>')
     return "\n".join(out)
 
@@ -94,11 +102,27 @@ def pagina(cod, L):
         else:
             chips.append(f'<span class="idioma pronto-idioma" lang="{c}">{nombre}</span>')
     selector = f'<nav class="idiomas" aria-label="{escape(L.get("etiqueta_idiomas", "Idiomas"))}">' + "".join(chips) + "</nav>"
-    ld = {
-        "@context": "https://schema.org", "@type": "Person", "name": D["nombre"], "url": url,
+    # Datos para Google: Michael (Person), sus libros (Book, en workExample: no dice que sea el único autor)
+    # y sus cursos (Course). La url de cada libro o curso es la de su primer botón.
+    def primera_url(it):
+        return next((b["url"] for b in it["botones"] if b["url"]), url)
+    persona = {
+        "@type": "Person", "@id": SITIO + "/#michael", "name": D["nombre"], "url": url,
         "image": SITIO + "/" + D["foto"], "description": L["bio"],
         "sameAs": [r["url"] for r in D["redes"] if r["url"]],
+        "workExample": [
+            {"@type": "Book", "name": it["titulo"], "description": it["texto"], "inLanguage": cod,
+             "image": SITIO + "/" + it["imagen"], "url": primera_url(it)}
+            for it in L.get("libros", [])],
     }
+    cursos = [
+        {"@type": "Course", "name": it["titulo"], "description": it["texto"], "inLanguage": cod,
+         "image": SITIO + "/" + it["imagen"], "url": primera_url(it),
+         "provider": {"@type": "Person", "@id": SITIO + "/#michael", "name": D["nombre"]}}
+        for it in L.get("cursos", [])]
+    ld = {"@context": "https://schema.org", "@graph": [persona] + cursos}
+    otros_locales = "".join(
+        f'\n<meta property="og:locale:alternate" content="{x["locale"]}">' for c, x in D["idiomas"].items() if c != cod)
     # La frase de marca es opcional (quitada en español el 06/12/2026).
     marca = f'<p class="marca">{escape(L["marca"])}</p>\n' if L.get("marca") else ""
     secciones = ""
@@ -116,11 +140,15 @@ def pagina(cod, L):
 <link rel="canonical" href="{url}">
 {alternos}
 <link rel="icon" href="{prefijo}favicon.png">
+<link rel="apple-touch-icon" href="{prefijo}apple-touch-icon.png">
 <meta property="og:type" content="profile">
+<meta property="og:site_name" content="{escape(D["nombre"])}">
+<meta property="og:locale" content="{L["locale"]}">{otros_locales}
 <meta property="og:title" content="{escape(L["titulo"])}">
 <meta property="og:description" content="{escape(L["descripcion"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITIO}/{D["foto"]}">
+<meta property="og:image:alt" content="{escape(D["nombre"])}">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
