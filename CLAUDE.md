@@ -1,0 +1,53 @@
+# Instrucciones para Claude
+
+Este repositorio es la página de enlaces de Michael Rodríguez (https://michael77x.github.io). Su proyecto principal
+está en `C:\Users\micha\OneDrive\cursos\habilidades_blandas` (curso, reels y redes); ahí, en `REDES.md` («Sitio
+propio» y «Enlaces»), está el plan completo de esta página. Lo que se decida aquí se anota en este repositorio
+(`README.md` o este archivo), no solo en la memoria.
+
+## Reglas de Michael
+
+- Español latino (Ecuador): «ustedes», «video», «computadora»; nada peninsular.
+- Michael commitea y hace push con **GitHub Desktop**. Claude no hace commit ni push; le da el comentario del commit
+  en **una sola línea**, sin `Co-Authored-By`.
+- Las pruebas y los borradores van en la carpeta temporal (scratchpad), no en el repositorio.
+- No cambiar textos que Michael ya aprobó sin mostrarle el cambio y esperar su sí.
+- Comprobar los datos antes de usarlos (cifras, citas, enlaces) y decirle el resultado.
+- Las claves y tokens nunca van en el chat ni en el repositorio.
+
+## Decisiones de la página (hasta el 06/12/2026)
+
+- **Paleta 1, «azul marino y dorado»:** fondo claro (#f4f6fa), texto azul marino (#14213d), dorado (#b8892b) solo para lo
+  de Michael (borde de la foto y «Lo que la IA no puede programar»). Lo de antes (naranja sobre oscuro) se descartó
+  por parecerse a Claude.
+- **Cada botón lleva el color de su marca** (Hotmart naranja, Udemy morado, Amazon amarillo, Spotify verde, Telegram
+  celeste, YouTube rojo, Instagram su degradado, Facebook y LinkedIn azul, TikTok, X y Threads negro): `MARCAS` en
+  `generar.py`.
+- **Los 8 idiomas, visibles debajo del nombre**, cada uno en su idioma: Español, English, Português, Français,
+  Deutsch, Italiano, 日本語, Nederlands. El actual va marcado; los que aún no tienen página, en gris y sin enlace.
+- **Los enlaces se abren en la misma pestaña** (sin `target="_blank"`): casi todos entran desde el celular, por el
+  navegador interno de Instagram, TikTok o Facebook, y vuelven con «atrás».
+- **Se arma poco a poco:** primero el español (`/`: el curso en Hotmart y Udemy, *El Despertar* con el libro y el
+  audiolibro, las redes y Telegram); después el inglés (`/en/`: *Awakening*, libro y audiolibro, y Telegram); después
+  los otros seis (`/pt/`, `/fr/`, `/de/`, `/it/`, `/ja/`, `/nl/`: el libro y Telegram). Más adelante, *Angustia*.
+  Sin redirección automática por idioma (mala para el SEO).
+- **El inglés tiene que estar listo antes del reel 14** (el primer reel en inglés, de *Awakening*).
+- **No se nombra a Xavier Moreno** como autor en los textos de promoción, pero tampoco se dice que el libro es solo de
+  Michael.
+- **Biografía de las redes** (cuando la página esté publicada): «Creador de libros y de cursos de habilidades blandas
+  👇», con el enlace corto `michael7x.s.gy/links` apuntando aquí.
+
+## Enlaces que ya están
+
+- Curso en Hotmart: https://go.hotmart.com/E108277765H
+- Curso en Udemy: https://www.udemy.com/course/habilidades-blandas-para-desarrolladores-en-la-era-de-la-ia/
+- *El Despertar* en Amazon: español https://www.amazon.com/dp/B0GS4JXDPN · inglés (*Awakening*)
+  https://www.amazon.com/dp/B0GHPF631P
+- Audiolibro de *El Despertar* en Spotify (español): https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL
+- Telegram: https://t.me/michael77x, el perfil personal de Michael y no un canal (decidió que lo contacten por ahí;
+  para lo personal usa WhatsApp).
+- Redes: las de `datos.json`.
+
+**Faltan (los pasa Michael):** para el inglés, el
+audiolibro de *Awakening* si existe. Portadas de los otros idiomas: en `habilidades_blandas/libros/el_despertar/`
+(`portada_eng`, `por`, `fra`, `ger`, `ita`; faltan japonés y holandés).

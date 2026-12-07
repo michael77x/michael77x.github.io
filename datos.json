@@ -1,0 +1,122 @@
+{
+  "sitio": "https://michael77x.github.io",
+  "nombre": "Michael Rodríguez",
+  "foto": "img/michael.jpg",
+  "lista_idiomas": [
+    [
+      "es",
+      "Español"
+    ],
+    [
+      "en",
+      "English"
+    ],
+    [
+      "pt",
+      "Português"
+    ],
+    [
+      "fr",
+      "Français"
+    ],
+    [
+      "de",
+      "Deutsch"
+    ],
+    [
+      "it",
+      "Italiano"
+    ],
+    [
+      "ja",
+      "日本語"
+    ],
+    [
+      "nl",
+      "Nederlands"
+    ]
+  ],
+  "redes": [
+    {
+      "nombre": "YouTube",
+      "url": "https://www.youtube.com/@michael.rodriguez.7x"
+    },
+    {
+      "nombre": "TikTok",
+      "url": "https://www.tiktok.com/@michael.rodriguez.7x"
+    },
+    {
+      "nombre": "Instagram",
+      "url": "https://www.instagram.com/michael.rodriguez.7x/"
+    },
+    {
+      "nombre": "Facebook",
+      "url": "https://www.facebook.com/michael7x"
+    },
+    {
+      "nombre": "LinkedIn",
+      "url": "https://www.linkedin.com/in/michael7x/"
+    },
+    {
+      "nombre": "X",
+      "url": "https://x.com/michael7x"
+    },
+    {
+      "nombre": "Threads",
+      "url": "https://www.threads.com/@michael.rodriguez.7x"
+    },
+    {
+      "nombre": "Telegram",
+      "url": "https://t.me/michael77x"
+    }
+  ],
+  "idiomas": {
+    "es": {
+      "ruta": "/",
+      "titulo": "Michael Rodríguez · Libros y cursos de habilidades blandas",
+      "descripcion": "Creador de libros y de cursos de habilidades blandas. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
+      "bio": "Creador de libros y de cursos de habilidades blandas",
+      "marca": "Lo que la IA no puede programar",
+      "seccion_cursos": "Cursos",
+      "seccion_libros": "Libros",
+      "seccion_redes": "Sígueme",
+      "pronto": "pronto",
+      "cursos": [
+        {
+          "titulo": "Habilidades blandas para desarrolladores en la era de la IA",
+          "texto": "20 clases cortas, cada una con un reto práctico.",
+          "imagen": "img/curso.jpg",
+          "botones": [
+            {
+              "texto": "Ver en Hotmart",
+              "url": "https://go.hotmart.com/E108277765H",
+              "principal": true
+            },
+            {
+              "texto": "Ver en Udemy",
+              "url": "https://www.udemy.com/course/habilidades-blandas-para-desarrolladores-en-la-era-de-la-ia/"
+            }
+          ]
+        }
+      ],
+      "libros": [
+        {
+          "titulo": "El Despertar",
+          "texto": "Morir fue solo el principio. Libro y audiolibro.",
+          "imagen": "img/el-despertar.jpg",
+          "botones": [
+            {
+              "texto": "Libro en Amazon",
+              "url": "https://www.amazon.com/dp/B0GS4JXDPN",
+              "principal": true
+            },
+            {
+              "texto": "Audiolibro en Spotify",
+              "url": "https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
