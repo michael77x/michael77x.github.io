@@ -87,7 +87,14 @@ Títulos, subtítulos y líneas de la saga de cada idioma:
 `C:\Users\micha\visual-studio-code\el_despertar_esp\libro_1\docs_md\inventario_cambio_titulo.md`. Los seis idiomas
 sin audiolibro ni curso dicen solo «Creador digital: libros» en su idioma.
 
-**Faltan:** nada por ahora. Más adelante, *Angustia* y los audiolibros o cursos que salgan en otros idiomas.
+**Pendientes (07/12/2026):**
+- [ ] **Google Search Console** (Michael): registrar https://michael77x.github.io y enviar `sitemap.xml`.
+- [ ] **Probar las anclas en el celular** (Michael): `michael7x.s.gy/links#despertar`, desde el navegador interno de
+  Instagram o TikTok.
+- [ ] **Imagen grande para compartir** (1200×630, `og:image`): foto, nombre y bio en la paleta del sitio, para que la
+  vista previa de WhatsApp, Facebook o LinkedIn salga grande. Opcional.
+- [ ] **Revisión de las traducciones** por alguien nativo (pt, fr, de, it, ja, nl): las hizo Claude. Solo si se da.
+- Más adelante: *Angustia* (con `"ancla": "angustia"`) y los audiolibros o cursos que salgan en otros idiomas.
 
 **Portadas de *El Despertar* en los 8 idiomas** (1600×2400):
 `C:\Users\micha\visual-studio-code\el_despertar_esp\libro_1\portadas\v3-amazon\portada_<eng|esp|por|fra|ger|ita|jpn|nld>.jpg`.
