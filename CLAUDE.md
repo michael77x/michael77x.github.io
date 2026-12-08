@@ -50,10 +50,8 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   título de la pestaña y la descripción para Google. Se quitó la frase en dorado «Lo que la IA no puede programar»
   (`marca` es opcional en `datos.json`). **Donde no hay curso** (inglés y los otros seis, por ahora), la bio no los
   nombra; cuando haya curso en ese idioma, se suman.
-- **Biografía de las redes** (cuando la página esté publicada): la misma bio con 👇, con el enlace corto `michael7x.s.gy/links` apuntando aquí.
-- **Enlaces cortos (Short.io, Michael, 06/12/2026): solo dos.** `michael7x.s.gy/links` → https://michael77x.github.io
-  (español) y `michael7x.s.gy/english` → https://michael77x.github.io/en/ (inglés). Para hablar de un producto se
-  usa un **ancla**: `michael7x.s.gy/links#curso`, `michael7x.s.gy/links#despertar` (y `#angustia` cuando salga).
+- **Los enlaces cortos que llevan a esta página y la biografía de las redes** se leen en `../contenido/REDES.md`,
+  sección «Short.io (enlaces cortos)».
 - **Anclas:** cada tarjeta lleva `"ancla"` en `datos.json` y `generar.py` la pone como `id` del `<article>`, con
   `scroll-margin-top` para que no quede pegada al borde. Los mismos ids en todos los idiomas donde exista la tarjeta:
   `curso` (solo en español) y `despertar` (en los 8). Un libro nuevo lleva su propia `"ancla"` (p. ej. `"angustia"`).
