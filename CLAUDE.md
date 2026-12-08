@@ -15,6 +15,9 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 - No cambiar textos que Michael ya aprobó sin mostrarle el cambio y esperar su sí.
 - Comprobar los datos antes de usarlos (cifras, citas, enlaces) y decirle el resultado.
 - Las claves y tokens nunca van en el chat ni en el repositorio.
+- **No copiar lo que vive en el otro repo** (07/12/2026): lo de `habilidades_blandas` (el curso) y lo de `contenido`
+  (los reels, las redes, Short.io) no se copia aquí ni en la memoria de Claude. Se escribe la regla y el archivo donde
+  se lee (p. ej. «los enlaces cortos: `../contenido/REDES.md`, sección «Short.io»»).
 
 ## Decisiones de la página (hasta el 06/12/2026)
 
@@ -22,6 +25,10 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   de Michael (el borde de la foto). Lo de antes (naranja sobre oscuro) se descartó
   por parecerse a Claude. **Ícono (favicon y el de iPhone, 06/12/2026): la «g» del logo en blanco (#f4f6fa) sobre azul
   marino**, no en el naranja del logo original.
+- **El sitio tiene su propia paleta** (Michael, 07/12/2026): la de arriba, en `:root` de `generar.py`, es solo de esta
+  página. Los reels (`../contenido`) y el curso (`habilidades_blandas`) tienen cada uno la suya y se manejan allá. Hoy
+  los reels usan colores parecidos, pero **cambiar la paleta del sitio no obliga a cambiar la de los otros repos, ni
+  hace falta avisar.**
 - **Cada botón lleva el color de su marca** (Hotmart naranja, Udemy morado, Amazon amarillo, Spotify verde, Telegram
   celeste, YouTube rojo, Instagram su degradado, Facebook y LinkedIn azul, TikTok, X y Threads negro): `MARCAS` en
   `generar.py`.
@@ -33,7 +40,8 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   audiolibro, las redes y Telegram); después el inglés (`/en/`: *Awakening*, libro y audiolibro, y Telegram); después
   los otros seis (`/pt/`, `/fr/`, `/de/`, `/it/`, `/ja/`, `/nl/`: el libro y Telegram). Más adelante, *Angustia*.
   Sin redirección automática por idioma (mala para el SEO).
-- **El inglés tiene que estar listo antes del reel 14** (el primer reel en inglés, de *Awakening*).
+- **El inglés tiene que estar listo antes del reel 15** (*The Awakening*, el primer reel en inglés). Ya está
+  (`/en/`, 06/12/2026).
 - **No se nombra a Xavier Moreno** como autor en los textos de promoción, pero tampoco se dice que el libro es solo de
   Michael. Por eso, en el JSON-LD los libros van como `workExample` de Michael, sin `author`.
 - **Bio (Michael, 06/12/2026): «Creador digital: libros, audiolibros y cursos»** (inglés: «Digital creator: books and
@@ -51,6 +59,10 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   `curso` (solo en español) y `despertar` (en los 8). Un libro nuevo lleva su propia `"ancla"` (p. ej. `"angustia"`).
   Si la tarjeta está al final de una página corta, el navegador baja todo lo que puede y la tarjeta queda visible, pero
   no arriba del todo (pasa con `#despertar`). **Se deja así** (Michael, 06/12/2026): no se agrega espacio vacío al final.
+- **Las anclas `#curso` y `#despertar` ya están publicadas** (07/12/2026) en enlaces cortos
+  (`michael7x.s.gy/links#curso` y `#despertar`), en descripciones de YouTube, guiones y textos de las redes: **no se
+  renombran ni se quitan.** Si alguna vez hace falta, primero se cambian en `../contenido/REDES.md` («Short.io») y en
+  lo publicado.
 
 ## Enlaces que ya están
 
