@@ -47,16 +47,18 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 - **Bio (Michael, 06/12/2026): «Creador digital: libros, audiolibros y cursos»** (inglés: «Digital creator: books and
   audiobooks»). «Creador digital» porque también crea contenido (reels y videos, por eso las redes van abajo); sin
   atarse a las habilidades blandas (algún día hará un curso para crear libros y audiolibros). La misma frase abre el
-  título de la pestaña y la descripción para Google. Se quitó la frase en dorado «Lo que la IA no puede programar»
+  título de la pestaña y la descripción para Google. **Desde el 13/12/2026, en español: «Creador digital: libros,
+  audiolibros, cursos y podcast»**, y el título de la pestaña es más corto, **«Michael Rodríguez · Libros, cursos y
+  podcast»** (44 caracteres), para que Google no lo corte (corta en unos 55–60). Se quitó la frase en dorado «Lo que la IA no puede programar»
   (`marca` es opcional en `datos.json`). **Donde no hay curso** (inglés y los otros seis, por ahora), la bio no los
   nombra; cuando haya curso en ese idioma, se suman.
 - **Los enlaces cortos que llevan a esta página y la biografía de las redes** se leen en `../contenido/REDES.md`,
   sección «Short.io (enlaces cortos)».
 - **Anclas:** cada tarjeta lleva `"ancla"` en `datos.json` y `generar.py` la pone como `id` del `<article>`, con
   `scroll-margin-top` para que no quede pegada al borde. Los mismos ids en todos los idiomas donde exista la tarjeta:
-  `curso` (solo en español) y `despertar` (en los 8). Un libro nuevo lleva su propia `"ancla"` (p. ej. `"angustia"`).
+  `curso` y `podcast` (solo en español) y `despertar` (en los 8). Un libro nuevo lleva su propia `"ancla"` (p. ej. `"angustia"`).
   Si la tarjeta está al final de una página corta, el navegador baja todo lo que puede y la tarjeta queda visible, pero
-  no arriba del todo (pasa con `#despertar`). **Se deja así** (Michael, 06/12/2026): no se agrega espacio vacío al final.
+  no arriba del todo (pasa con `#despertar` y `#podcast`). **Se deja así** (Michael, 06/12/2026): no se agrega espacio vacío al final.
 - **Las anclas `#curso` y `#despertar` ya están publicadas** (07/12/2026) en enlaces cortos
   (`michael7x.s.gy/links#curso` y `#despertar`), en descripciones de YouTube, guiones y textos de las redes: **no se
   renombran ni se quitan.** Si alguna vez hace falta, primero se cambian en `../contenido/REDES.md` («Short.io») y en
@@ -70,6 +72,9 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   https://www.amazon.com/dp/B0GHPF631P
 - Audiolibro de *El Despertar* en Spotify (español): https://open.spotify.com/show/5lhch31ZPm8MqvJhCrq1UL
 - Audiolibro de *Awakening* en Spotify (inglés): https://open.spotify.com/show/71pAfDkgS1WhuRM6AoUtTM
+- Podcast *Soñador despierto* en Spotify (español, 13/12/2026): https://open.spotify.com/show/6hw7lfiezhQ01RGpoodHA5.
+  Va solo en la página en español, en su sección «Podcast» (`podcasts` en `datos.json`), después de «Libros», con el
+  ancla `#podcast`. Portada: `../contenido/podcast/portada.png`, achicada a 320×320 en `img/sonador-despierto.jpg`.
 - Telegram: https://t.me/michael77x, el perfil personal de Michael y no un canal (decidió que lo contacten por ahí;
   para lo personal usa WhatsApp).
 - Redes: las de `datos.json`.
@@ -94,6 +99,7 @@ sin audiolibro ni curso dicen solo «Creador digital: libros» en su idioma.
 - [ ] **Imagen grande para compartir** (1200×630, `og:image`): foto, nombre y bio en la paleta del sitio, para que la
   vista previa de WhatsApp, Facebook o LinkedIn salga grande. Opcional.
 - [ ] **Revisión de las traducciones** por alguien nativo (pt, fr, de, it, ja, nl): las hizo Claude. Solo si se da.
+- **Textos:** nunca «mis libros» ni «mi libro»; el nombre siempre «Michael Rodríguez», con tilde (Michael, 13/12/2026).
 - Más adelante: *Angustia* (con `"ancla": "angustia"`) y los audiolibros o cursos que salgan en otros idiomas.
 
 **Portadas de *El Despertar* en los 8 idiomas** (1600×2400):

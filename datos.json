@@ -73,9 +73,9 @@
   "idiomas": {
     "es": {
       "ruta": "/",
-      "titulo": "Michael Rodríguez · Creador digital: libros, audiolibros y cursos",
-      "descripcion": "Creador digital: libros, audiolibros y cursos. El curso «Habilidades blandas para desarrolladores en la era de la IA» y el libro El Despertar, también en audiolibro.",
-      "bio": "Creador digital: libros, audiolibros y cursos",
+      "titulo": "Michael Rodríguez · Libros, cursos y podcast",
+      "descripcion": "Creador digital: libros, audiolibros, cursos y podcast. El curso «Habilidades blandas para desarrolladores en la era de la IA», el libro El Despertar, también en audiolibro, y el podcast Soñador despierto.",
+      "bio": "Creador digital: libros, audiolibros, cursos y podcast",
       "seccion_cursos": "Cursos",
       "seccion_libros": "Libros",
       "seccion_redes": "Mis videos y redes",
@@ -119,7 +119,23 @@
         }
       ],
       "etiqueta_idiomas": "Idiomas",
-      "locale": "es_LA"
+      "locale": "es_LA",
+      "seccion_podcast": "Podcast",
+      "podcasts": [
+        {
+          "titulo": "Soñador despierto",
+          "texto": "Historias, frases y preguntas sobre lo que nos hace humanos.",
+          "imagen": "img/sonador-despierto.jpg",
+          "ancla": "podcast",
+          "botones": [
+            {
+              "texto": "Escuchar en Spotify",
+              "url": "https://open.spotify.com/show/6hw7lfiezhQ01RGpoodHA5",
+              "principal": true
+            }
+          ]
+        }
+      ]
     },
     "en": {
       "ruta": "/en/",

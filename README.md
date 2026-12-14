@@ -36,7 +36,7 @@ Los botones no siguen la paleta: cada uno lleva el color de su marca (`MARCAS` e
 
 | Archivo | Qué es |
 |---|---|
-| `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos y libros |
+| `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos, libros y podcasts |
 | `generar.py` | Genera las páginas desde `datos.json` (no se editan a mano) |
 | `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* en los 8 idiomas (320×480) |
 | `favicon.png` | El ícono de la marca (la «g» de `habilidades_blandas/marca/logo/icono-perfil.png`) en la paleta de la página: blanco (#f4f6fa) sobre azul marino (#14213d), 64×64 |

@@ -122,7 +122,12 @@ def pagina(cod, L):
          "image": SITIO + "/" + it["imagen"], "url": primera_url(it),
          "provider": {"@type": "Person", "@id": SITIO + "/#michael", "name": D["nombre"]}}
         for it in L.get("cursos", [])]
-    ld = {"@context": "https://schema.org", "@graph": [persona] + cursos}
+    podcasts = [
+        {"@type": "PodcastSeries", "name": it["titulo"], "description": it["texto"], "inLanguage": cod,
+         "image": SITIO + "/" + it["imagen"], "url": primera_url(it),
+         "author": {"@type": "Person", "@id": SITIO + "/#michael", "name": D["nombre"]}}
+        for it in L.get("podcasts", [])]
+    ld = {"@context": "https://schema.org", "@graph": [persona] + cursos + podcasts}
     otros_locales = "".join(
         f'\n<meta property="og:locale:alternate" content="{x["locale"]}">' for c, x in D["idiomas"].items() if c != cod)
     # La frase de marca es opcional (quitada en español el 06/12/2026).
@@ -132,6 +137,8 @@ def pagina(cod, L):
         secciones += f'<h2>{escape(L["seccion_cursos"])}</h2>\n{items(L["cursos"], L["pronto"], prefijo)}\n'
     if L.get("libros"):
         secciones += f'<h2>{escape(L["seccion_libros"])}</h2>\n{items(L["libros"], L["pronto"], prefijo)}\n'
+    if L.get("podcasts"):
+        secciones += f'<h2>{escape(L["seccion_podcast"])}</h2>\n{items(L["podcasts"], L["pronto"], prefijo)}\n'
     return f"""<!doctype html>
 <html lang="{cod}">
 <head>
