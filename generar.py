@@ -187,6 +187,207 @@ for cod, L in D["idiomas"].items():
     urls.append(SITIO + L["ruta"])
     print("ok", destino.relative_to(RAIZ))
 
+# Guías paso a paso (solo en español). El contenido está en _guias/<nombre>.html y se escribe en /<nombre>/.
+CSS_GUIA = """
+/* La guía usa los colores de GitHub (Primer), no la paleta del sitio (Michael, 15/12/2026). */
+body.guia{--fondo:#f6f8fa;--tarjeta:#ffffff;--borde:#d0d7de;--texto:#1f2328;--suave:#59636e;--acento:#0969da;background:#eaeef2}
+body.guia main{padding-top:12px}
+.guia-cabecera{background:#0d1117;color:#fff;border-radius:12px;padding:12px 16px}
+.guia-cabecera h1{font-size:1.1rem;line-height:1.3;margin:0 0 2px}
+.guia-cabecera p{margin:0;font-size:.85rem;color:#c9d1d9}
+.guia-cabecera .importante{margin-top:6px;font-weight:700;color:#ffdf5d}
+.paso{scroll-margin-top:16px;background:var(--tarjeta);border:1px solid var(--borde);border-top:5px solid #1f883d;border-radius:12px;padding:18px;margin-top:20px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
+.num{display:inline-block;background:#1f883d;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.paso h2{font-size:1.2rem;letter-spacing:0;text-transform:none;color:var(--texto);margin:8px 0 6px}
+.paso p{margin:0 0 12px;color:var(--suave)}
+.paso a{color:var(--texto)}
+.boton-nombre{font-weight:700;color:var(--texto);white-space:nowrap}
+.ventana{margin:16px 0 6px;border:2px solid #d0d7de;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(31,35,40,.08)}
+.direccion{display:flex;align-items:center;gap:10px;background:#eef1f6;padding:8px 12px;font-size:.78rem;color:var(--suave)}
+.puntos{display:flex;gap:5px}.puntos i{width:9px;height:9px;border-radius:50%;background:#c9d1df}
+.url{flex:1;background:#fff;border-radius:999px;padding:2px 12px}
+.direccion b{color:var(--texto);font-weight:600}
+.barra{display:flex;align-items:center;gap:12px;padding:12px 14px 34px;border-bottom:1px solid #e6e9ef}
+.gh{font-weight:700;color:#8b93a3;font-size:.95rem}
+.opciones{flex:1;display:flex;gap:8px}.opciones i{width:42px;height:8px;background:#e3e7ee;border-radius:4px}
+.marcado{outline:3px solid var(--acento);outline-offset:4px;border-radius:6px;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{outline-offset:7px}}
+@media (prefers-reduced-motion:reduce){.marcado{animation:none}}
+.flecha{position:absolute;right:-2px;top:calc(100% + 12px);font-size:.72rem;font-weight:700;color:var(--acento);white-space:nowrap}
+.flecha::before{content:"▲";display:block;text-align:right;margin-right:22px;line-height:1}
+.linea{height:14px;background:#cfd5df;border-radius:4px;margin:0 auto 8px}
+@media (max-width:420px){.opciones{display:none}}
+.registro{display:flex;min-height:220px}
+.lado{width:42%;background:#1f2328;opacity:.25;padding:40px 16px}
+.lado .linea{background:#fff;width:80%}.lado .corta{width:55%}
+.formulario{flex:1;padding:22px 18px 40px}
+.linea.titulo{width:45%;margin:0 0 16px;opacity:.5}
+.boton-claro{position:relative;display:block;border:1px solid #cfd5df;background:#f6f8fa;border-radius:6px;padding:8px;text-align:center;font-size:.85rem;font-weight:600;color:#1f2328;min-height:36px}
+.boton-claro .g{color:#4285f4;margin-right:4px}
+.formulario .flecha{right:6px}
+.gris{opacity:.35;display:grid;gap:8px;margin-top:40px}
+.gris .boton-claro{margin-top:0}
+.caja{height:30px;border:1px solid #cfd5df;border-radius:6px}
+.verde{height:32px;background:#1f883d;border-radius:6px}
+@media (max-width:420px){.lado{display:none}}
+.google{padding:14px 16px 40px}
+.google-titulo{font-size:.82rem;color:#5f6368;padding-bottom:10px;border-bottom:1px solid #e6e9ef}
+.google-cuerpo{display:flex;gap:16px;padding-top:18px}
+.lado-g{width:38%;opacity:.35;padding-top:20px}
+.lado-g .corta{width:55%;margin-left:0}.lado-g .linea{margin-left:0}
+.google-form{flex:1}
+.campo-g{position:relative;display:block;border:1px solid #747775;border-radius:4px;padding:10px;font-size:.8rem;color:#5f6368}
+.google-botones{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:46px}
+.gris-txt{width:60px;height:10px;background:#e3e7ee;border-radius:4px}
+.siguiente{position:relative;background:#0b57d0;color:#fff;font-weight:600;font-size:.85rem;padding:7px 16px;border-radius:999px}
+.siguiente.marcado{border-radius:999px}
+.campo-g .flecha,.siguiente .flecha{right:0}
+@media (max-width:420px){.lado-g{display:none}}
+.descarga{text-align:center;padding:28px 18px 46px}
+.gris-bloque{opacity:.35;margin-bottom:18px}
+.boton-verde{position:relative;display:inline-block;background:#1f883d;color:#fff;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:6px}
+.descarga .flecha{right:50%;transform:translateX(50%)}
+.descarga .flecha::before{text-align:center;margin:0}
+.etiqueta-campo{display:block;font-size:.75rem;font-weight:600;color:#1f2328;margin:14px 0 4px}
+.campo-usuario{position:relative;display:block;border:1px solid #1f883d;border-radius:6px;padding:6px 10px;font-size:.85rem;color:#1f2328}
+.boton-negro{position:relative;display:block;background:#1f2328;color:#fff;text-align:center;font-weight:700;font-size:.85rem;padding:8px;border-radius:6px;margin-top:10px}
+.titulo-app{background:#eef1f6;padding:8px 12px}
+.app-cuerpo{display:flex;min-height:190px}
+.app-texto{flex:1;padding:18px 16px 46px}
+.app-h{margin:0 0 10px!important;font-size:1.05rem;color:#1f2328!important}
+.app-botones{display:flex;align-items:center;gap:10px;margin-top:16px}
+.boton-azul{position:relative;background:#0969da;color:#fff;font-weight:600;font-size:.8rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+.app-botones .flecha{right:auto;left:0}.app-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.app-dibujo{width:34%;background:#2d3b45;opacity:.35}
+.autorizar{text-align:center;padding:20px 18px 46px}
+.autorizar .gris{max-width:260px;margin-left:auto;margin-right:auto}
+.autorizar-botones{display:flex;justify-content:center;gap:10px;margin-top:14px}
+@media (max-width:420px){.app-dibujo{display:none}}
+.app-enlace{margin:16px 0 0!important;font-size:.8rem;color:#59636e!important}
+.enlace-azul{position:relative;margin-left:8px;color:#0969da;font-weight:600;text-decoration:underline;padding:2px 4px}
+.app-enlace .flecha{right:auto;left:0}.app-enlace .flecha::before{text-align:left;margin:0 0 0 30px}
+.menu-app{display:flex;gap:4px;background:#eef1f6;padding:6px 8px;font-size:.8rem;color:#8b93a3}
+.menu-app span{padding:2px 8px;border-radius:4px}
+.menu-activo{background:#d0d7de;color:#1f2328;font-weight:600}
+.app-fondo{background:#e3e7ee;padding:14px 14px 18px}
+.desplegable{background:#fff;border:1px solid #d0d7de;border-radius:6px;max-width:240px;padding:8px 8px 14px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.opcion-menu{position:relative;display:block;background:#0969da;color:#fff;font-size:.85rem;font-weight:600;padding:6px 10px;border-radius:4px}
+.opcion-menu .flecha{right:auto;left:0}.opcion-menu .flecha::before{text-align:left;margin:0 0 0 22px}
+.dialogo{background:#fff;border:1px solid #d0d7de;border-radius:8px;max-width:340px;margin:0 auto;padding:16px 16px 44px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.dialogo .gris{margin-bottom:12px}
+.dialogo-botones{display:flex;gap:10px;margin-top:16px}
+.dialogo-botones .flecha{right:auto;left:0}.dialogo-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.casilla{position:relative;display:inline-block;font-size:.85rem;color:#1f2328;padding:2px 6px}
+.casilla b{display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;background:#0969da;color:#fff;border-radius:3px;font-size:.7rem;margin-right:4px}
+.casilla .flecha{right:auto;left:0}.casilla .flecha::before{text-align:left;margin:0 0 0 10px}
+.aviso{margin-top:16px;background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:10px 12px;font-size:.9rem;color:#1f2328}
+.dialogo.fila{display:flex;align-items:center;gap:12px;max-width:none;padding-bottom:40px}
+.boton-claro-app{position:relative;border:1px solid #8b93a3;background:#fff;color:#1f2328;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.carpeta{padding:12px 14px 44px;font-size:.85rem}
+.archivo{padding:4px 8px;color:#1f2328}
+.gris-archivo{opacity:.4}
+.archivos-marcados{position:relative;display:inline-block;min-width:60%;border-radius:6px}
+.archivos-marcados .flecha{right:0}
+.panel-cambios{width:62%;border-right:1px solid #e6e9ef;font-size:.85rem}
+.pestanas{display:flex;border-bottom:1px solid #e6e9ef}
+.pestanas span{flex:1;text-align:center;padding:6px;color:#8b93a3}
+.pestanas .pestana-activa{color:#1f2328;font-weight:600;border-bottom:2px solid #0969da}
+.lista-archivos{padding:6px 4px 30px;opacity:.8}
+.guardar{display:grid;gap:52px;padding:10px 10px 44px;border-top:1px solid #e6e9ef}
+.boton-azul.ancho{display:block;text-align:center}
+.guardar .flecha{right:0}
+.barra-app{display:flex;border-bottom:1px solid #e6e9ef;padding:4px 6px 0}
+.panel-derecho{flex:1;padding:16px;opacity:.35}
+.seccion-app{position:relative;flex:1;padding:8px 12px;font-size:.85rem;font-weight:600;color:#1f2328;border-right:1px solid #e6e9ef}
+.seccion-app small{display:block;font-weight:400;font-size:.7rem;color:#8b93a3}
+.gris-seccion{opacity:.4}
+.push{display:flex;align-items:center;gap:6px}
+.push.marcado{outline-offset:-3px;border-radius:6px}
+.push .flecha{right:8px}
+@media (max-width:420px){.ocultar-celular,.panel-derecho{display:none}.panel-cambios{width:100%;border-right:0}}
+.panel-lista{width:38%;border-right:1px solid #e6e9ef;font-size:.8rem}
+.archivo.sel,.cambio.sel{background:#ddf4ff}
+.diferencias{flex:1;padding:10px 12px 20px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.nombre-archivo{margin:0 0 8px!important;font-family:system-ui,sans-serif;color:#59636e!important}
+.linea-roja{background:#ffebe9;color:#82071e;padding:4px 8px;border-left:3px solid #cf222e}
+.linea-verde{background:#dafbe1;color:#116329;padding:4px 8px;border-left:3px solid #1a7f37}
+.imagenes{display:flex;justify-content:center;gap:24px;padding:16px}
+.imagen-cambio{text-align:center;font-size:.8rem;font-weight:600}
+.imagen-cambio small{display:block;font-weight:400;color:#59636e}
+.rojo{color:#cf222e}.verde-txt{color:#1a7f37}
+.foto-falsa{width:80px;height:110px;margin:6px auto;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.foto-falsa.antes{border:3px solid #cf222e;background:#f6f8fa}
+.foto-falsa.ahora{border:3px solid #1a7f37;background:#f6f8fa}
+.historial{width:62%}
+.cambios-guardados{position:relative;margin:6px 6px 40px;border-radius:6px}
+.cambios-guardados .flecha{right:0}
+.cambio{padding:6px 8px;font-weight:600;color:#1f2328;border-bottom:1px solid #eef1f6}
+.cambio small{display:block;font-weight:400;color:#59636e;font-size:.72rem}
+.marcado-texto{color:#0969da!important}
+@media (max-width:420px){.historial{width:100%;border-right:0}}
+.con-menu{position:relative;padding-bottom:150px}
+.menu-contextual{position:absolute;left:30%;top:58px;width:68%;min-width:190px;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 8px 12px;box-shadow:0 8px 20px rgba(31,35,40,.18)}
+.contador{background:#d0d7de;color:#1f2328;border-radius:999px;padding:0 7px;font-size:.72rem}
+.cierre{margin-top:24px;background:#0d1117;color:#fff;border-radius:14px;padding:24px 20px;text-align:center}
+.cierre-logo{width:56px;height:auto}
+.cierre h2{font-size:1.3rem;letter-spacing:0;text-transform:none;color:#fff;margin:8px 0}
+.cierre p{margin:0 0 10px;color:#c9d1d9}
+.cierre-boton{display:inline-block;margin:8px 0 10px;background:#1f883d;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
+.cierre-boton:hover,.cierre-boton:focus-visible{filter:brightness(1.1);outline:2px solid #fff;outline-offset:2px}
+.cierre .cierre-nota{font-size:.82rem;color:#8b949e;margin:0}
+.paso .pie{font-size:.78rem;text-align:center;margin:0}
+"""
+
+GUIAS = {
+    "github": {
+        "titulo": "Crea tu primer repositorio gratis en 7 pasos · Michael Rodríguez",
+        "descripcion": "Guía para quien nunca programó: crea gratis tu cuenta y tu primer repositorio en GitHub, "
+                       "guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.",
+    },
+}
+
+
+def guia(nombre, G):
+    url = f"{SITIO}/{nombre}/"
+    contenido = (RAIZ / "_guias" / f"{nombre}.html").read_text(encoding="utf-8")
+    return f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(G["titulo"])}</title>
+<meta name="description" content="{escape(G["descripcion"])}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="{escape(D["nombre"])}">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="{escape(G["titulo"])}">
+<meta property="og:description" content="{escape(G["descripcion"])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITIO}/{D["foto"]}">
+<meta property="og:image:alt" content="{escape(D["nombre"])}">
+<meta name="twitter:card" content="summary">
+<style>{CSS}{CSS_GUIA}</style>
+</head>
+<body class="guia">
+<main>
+{contenido}
+<footer>© {escape(D["nombre"])}</footer>
+</main>
+</body>
+</html>
+"""
+
+
+for nombre, G in GUIAS.items():
+    destino = RAIZ / nombre / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(guia(nombre, G), encoding="utf-8")
+    urls.append(f"{SITIO}/{nombre}/")
+    print("ok", destino.relative_to(RAIZ))
+
 (RAIZ / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")

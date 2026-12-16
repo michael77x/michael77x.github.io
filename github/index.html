@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crea tu primer repositorio gratis en 7 pasos · Michael Rodríguez</title>
+<meta name="description" content="Guía para quien nunca programó: crea gratis tu cuenta y tu primer repositorio en GitHub, guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.">
+<link rel="canonical" href="https://michael77x.github.io/github/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Michael Rodríguez">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Crea tu primer repositorio gratis en 7 pasos · Michael Rodríguez">
+<meta property="og:description" content="Guía para quien nunca programó: crea gratis tu cuenta y tu primer repositorio en GitHub, guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.">
+<meta property="og:url" content="https://michael77x.github.io/github/">
+<meta property="og:image" content="https://michael77x.github.io/img/michael.jpg">
+<meta property="og:image:alt" content="Michael Rodríguez">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--fondo:#f4f6fa;--tarjeta:#ffffff;--borde:#dde3ee;--texto:#14213d;--suave:#5b6780;--acento:#b8892b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 48px}
+header{text-align:center}
+.foto{width:128px;height:128px;border-radius:50%;border:3px solid var(--acento);object-fit:cover}
+h1{font-size:1.6rem;margin:12px 0 4px}
+.bio{margin:0}
+.marca{margin:6px 0 0;color:var(--acento);font-weight:600;font-size:.95rem}
+h2{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:36px 0 12px}
+.item{scroll-margin-top:16px;display:flex;gap:16px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.item img{width:96px;height:auto;border-radius:8px;flex:none;align-self:flex-start}
+.item>div{min-width:0}
+.item h3{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
+.item p{margin:0 0 10px;color:var(--suave);font-size:.92rem}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--c,var(--acento));color:var(--t,#fff);text-decoration:none;font-weight:600;font-size:.9rem}
+.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:2px solid var(--texto);outline-offset:2px}
+.pronto{display:inline-block;padding:8px 14px;border-radius:999px;border:1px dashed var(--borde);color:var(--suave);font-size:.9rem}
+.redes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.redes .btn,.redes .pronto{text-align:center}
+.idiomas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 12px}
+.idioma{padding:3px 10px;border-radius:999px;border:1px solid var(--borde);font-size:.8rem;color:var(--texto);text-decoration:none;background:var(--tarjeta)}
+a.idioma:hover{border-color:var(--acento)}
+.idioma.actual{background:#14213d;border-color:#14213d;color:#fff;font-weight:600}
+.pronto-idioma{color:#9aa3b5;border-style:dashed;background:transparent}
+footer{text-align:center;color:var(--suave);font-size:.8rem;margin-top:24px}
+@media (max-width:420px){.item img{width:80px}}
+
+/* La guía usa los colores de GitHub (Primer), no la paleta del sitio (Michael, 15/12/2026). */
+body.guia{--fondo:#f6f8fa;--tarjeta:#ffffff;--borde:#d0d7de;--texto:#1f2328;--suave:#59636e;--acento:#0969da;background:#eaeef2}
+body.guia main{padding-top:12px}
+.guia-cabecera{background:#0d1117;color:#fff;border-radius:12px;padding:12px 16px}
+.guia-cabecera h1{font-size:1.1rem;line-height:1.3;margin:0 0 2px}
+.guia-cabecera p{margin:0;font-size:.85rem;color:#c9d1d9}
+.guia-cabecera .importante{margin-top:6px;font-weight:700;color:#ffdf5d}
+.paso{scroll-margin-top:16px;background:var(--tarjeta);border:1px solid var(--borde);border-top:5px solid #1f883d;border-radius:12px;padding:18px;margin-top:20px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
+.num{display:inline-block;background:#1f883d;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.paso h2{font-size:1.2rem;letter-spacing:0;text-transform:none;color:var(--texto);margin:8px 0 6px}
+.paso p{margin:0 0 12px;color:var(--suave)}
+.paso a{color:var(--texto)}
+.boton-nombre{font-weight:700;color:var(--texto);white-space:nowrap}
+.ventana{margin:16px 0 6px;border:2px solid #d0d7de;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(31,35,40,.08)}
+.direccion{display:flex;align-items:center;gap:10px;background:#eef1f6;padding:8px 12px;font-size:.78rem;color:var(--suave)}
+.puntos{display:flex;gap:5px}.puntos i{width:9px;height:9px;border-radius:50%;background:#c9d1df}
+.url{flex:1;background:#fff;border-radius:999px;padding:2px 12px}
+.direccion b{color:var(--texto);font-weight:600}
+.barra{display:flex;align-items:center;gap:12px;padding:12px 14px 34px;border-bottom:1px solid #e6e9ef}
+.gh{font-weight:700;color:#8b93a3;font-size:.95rem}
+.opciones{flex:1;display:flex;gap:8px}.opciones i{width:42px;height:8px;background:#e3e7ee;border-radius:4px}
+.marcado{outline:3px solid var(--acento);outline-offset:4px;border-radius:6px;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{outline-offset:7px}}
+@media (prefers-reduced-motion:reduce){.marcado{animation:none}}
+.flecha{position:absolute;right:-2px;top:calc(100% + 12px);font-size:.72rem;font-weight:700;color:var(--acento);white-space:nowrap}
+.flecha::before{content:"▲";display:block;text-align:right;margin-right:22px;line-height:1}
+.linea{height:14px;background:#cfd5df;border-radius:4px;margin:0 auto 8px}
+@media (max-width:420px){.opciones{display:none}}
+.registro{display:flex;min-height:220px}
+.lado{width:42%;background:#1f2328;opacity:.25;padding:40px 16px}
+.lado .linea{background:#fff;width:80%}.lado .corta{width:55%}
+.formulario{flex:1;padding:22px 18px 40px}
+.linea.titulo{width:45%;margin:0 0 16px;opacity:.5}
+.boton-claro{position:relative;display:block;border:1px solid #cfd5df;background:#f6f8fa;border-radius:6px;padding:8px;text-align:center;font-size:.85rem;font-weight:600;color:#1f2328;min-height:36px}
+.boton-claro .g{color:#4285f4;margin-right:4px}
+.formulario .flecha{right:6px}
+.gris{opacity:.35;display:grid;gap:8px;margin-top:40px}
+.gris .boton-claro{margin-top:0}
+.caja{height:30px;border:1px solid #cfd5df;border-radius:6px}
+.verde{height:32px;background:#1f883d;border-radius:6px}
+@media (max-width:420px){.lado{display:none}}
+.google{padding:14px 16px 40px}
+.google-titulo{font-size:.82rem;color:#5f6368;padding-bottom:10px;border-bottom:1px solid #e6e9ef}
+.google-cuerpo{display:flex;gap:16px;padding-top:18px}
+.lado-g{width:38%;opacity:.35;padding-top:20px}
+.lado-g .corta{width:55%;margin-left:0}.lado-g .linea{margin-left:0}
+.google-form{flex:1}
+.campo-g{position:relative;display:block;border:1px solid #747775;border-radius:4px;padding:10px;font-size:.8rem;color:#5f6368}
+.google-botones{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:46px}
+.gris-txt{width:60px;height:10px;background:#e3e7ee;border-radius:4px}
+.siguiente{position:relative;background:#0b57d0;color:#fff;font-weight:600;font-size:.85rem;padding:7px 16px;border-radius:999px}
+.siguiente.marcado{border-radius:999px}
+.campo-g .flecha,.siguiente .flecha{right:0}
+@media (max-width:420px){.lado-g{display:none}}
+.descarga{text-align:center;padding:28px 18px 46px}
+.gris-bloque{opacity:.35;margin-bottom:18px}
+.boton-verde{position:relative;display:inline-block;background:#1f883d;color:#fff;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:6px}
+.descarga .flecha{right:50%;transform:translateX(50%)}
+.descarga .flecha::before{text-align:center;margin:0}
+.etiqueta-campo{display:block;font-size:.75rem;font-weight:600;color:#1f2328;margin:14px 0 4px}
+.campo-usuario{position:relative;display:block;border:1px solid #1f883d;border-radius:6px;padding:6px 10px;font-size:.85rem;color:#1f2328}
+.boton-negro{position:relative;display:block;background:#1f2328;color:#fff;text-align:center;font-weight:700;font-size:.85rem;padding:8px;border-radius:6px;margin-top:10px}
+.titulo-app{background:#eef1f6;padding:8px 12px}
+.app-cuerpo{display:flex;min-height:190px}
+.app-texto{flex:1;padding:18px 16px 46px}
+.app-h{margin:0 0 10px!important;font-size:1.05rem;color:#1f2328!important}
+.app-botones{display:flex;align-items:center;gap:10px;margin-top:16px}
+.boton-azul{position:relative;background:#0969da;color:#fff;font-weight:600;font-size:.8rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+.app-botones .flecha{right:auto;left:0}.app-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.app-dibujo{width:34%;background:#2d3b45;opacity:.35}
+.autorizar{text-align:center;padding:20px 18px 46px}
+.autorizar .gris{max-width:260px;margin-left:auto;margin-right:auto}
+.autorizar-botones{display:flex;justify-content:center;gap:10px;margin-top:14px}
+@media (max-width:420px){.app-dibujo{display:none}}
+.app-enlace{margin:16px 0 0!important;font-size:.8rem;color:#59636e!important}
+.enlace-azul{position:relative;margin-left:8px;color:#0969da;font-weight:600;text-decoration:underline;padding:2px 4px}
+.app-enlace .flecha{right:auto;left:0}.app-enlace .flecha::before{text-align:left;margin:0 0 0 30px}
+.menu-app{display:flex;gap:4px;background:#eef1f6;padding:6px 8px;font-size:.8rem;color:#8b93a3}
+.menu-app span{padding:2px 8px;border-radius:4px}
+.menu-activo{background:#d0d7de;color:#1f2328;font-weight:600}
+.app-fondo{background:#e3e7ee;padding:14px 14px 18px}
+.desplegable{background:#fff;border:1px solid #d0d7de;border-radius:6px;max-width:240px;padding:8px 8px 14px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.opcion-menu{position:relative;display:block;background:#0969da;color:#fff;font-size:.85rem;font-weight:600;padding:6px 10px;border-radius:4px}
+.opcion-menu .flecha{right:auto;left:0}.opcion-menu .flecha::before{text-align:left;margin:0 0 0 22px}
+.dialogo{background:#fff;border:1px solid #d0d7de;border-radius:8px;max-width:340px;margin:0 auto;padding:16px 16px 44px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.dialogo .gris{margin-bottom:12px}
+.dialogo-botones{display:flex;gap:10px;margin-top:16px}
+.dialogo-botones .flecha{right:auto;left:0}.dialogo-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.casilla{position:relative;display:inline-block;font-size:.85rem;color:#1f2328;padding:2px 6px}
+.casilla b{display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;background:#0969da;color:#fff;border-radius:3px;font-size:.7rem;margin-right:4px}
+.casilla .flecha{right:auto;left:0}.casilla .flecha::before{text-align:left;margin:0 0 0 10px}
+.aviso{margin-top:16px;background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:10px 12px;font-size:.9rem;color:#1f2328}
+.dialogo.fila{display:flex;align-items:center;gap:12px;max-width:none;padding-bottom:40px}
+.boton-claro-app{position:relative;border:1px solid #8b93a3;background:#fff;color:#1f2328;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.carpeta{padding:12px 14px 44px;font-size:.85rem}
+.archivo{padding:4px 8px;color:#1f2328}
+.gris-archivo{opacity:.4}
+.archivos-marcados{position:relative;display:inline-block;min-width:60%;border-radius:6px}
+.archivos-marcados .flecha{right:0}
+.panel-cambios{width:62%;border-right:1px solid #e6e9ef;font-size:.85rem}
+.pestanas{display:flex;border-bottom:1px solid #e6e9ef}
+.pestanas span{flex:1;text-align:center;padding:6px;color:#8b93a3}
+.pestanas .pestana-activa{color:#1f2328;font-weight:600;border-bottom:2px solid #0969da}
+.lista-archivos{padding:6px 4px 30px;opacity:.8}
+.guardar{display:grid;gap:52px;padding:10px 10px 44px;border-top:1px solid #e6e9ef}
+.boton-azul.ancho{display:block;text-align:center}
+.guardar .flecha{right:0}
+.barra-app{display:flex;border-bottom:1px solid #e6e9ef;padding:4px 6px 0}
+.panel-derecho{flex:1;padding:16px;opacity:.35}
+.seccion-app{position:relative;flex:1;padding:8px 12px;font-size:.85rem;font-weight:600;color:#1f2328;border-right:1px solid #e6e9ef}
+.seccion-app small{display:block;font-weight:400;font-size:.7rem;color:#8b93a3}
+.gris-seccion{opacity:.4}
+.push{display:flex;align-items:center;gap:6px}
+.push.marcado{outline-offset:-3px;border-radius:6px}
+.push .flecha{right:8px}
+@media (max-width:420px){.ocultar-celular,.panel-derecho{display:none}.panel-cambios{width:100%;border-right:0}}
+.panel-lista{width:38%;border-right:1px solid #e6e9ef;font-size:.8rem}
+.archivo.sel,.cambio.sel{background:#ddf4ff}
+.diferencias{flex:1;padding:10px 12px 20px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.nombre-archivo{margin:0 0 8px!important;font-family:system-ui,sans-serif;color:#59636e!important}
+.linea-roja{background:#ffebe9;color:#82071e;padding:4px 8px;border-left:3px solid #cf222e}
+.linea-verde{background:#dafbe1;color:#116329;padding:4px 8px;border-left:3px solid #1a7f37}
+.imagenes{display:flex;justify-content:center;gap:24px;padding:16px}
+.imagen-cambio{text-align:center;font-size:.8rem;font-weight:600}
+.imagen-cambio small{display:block;font-weight:400;color:#59636e}
+.rojo{color:#cf222e}.verde-txt{color:#1a7f37}
+.foto-falsa{width:80px;height:110px;margin:6px auto;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.foto-falsa.antes{border:3px solid #cf222e;background:#f6f8fa}
+.foto-falsa.ahora{border:3px solid #1a7f37;background:#f6f8fa}
+.historial{width:62%}
+.cambios-guardados{position:relative;margin:6px 6px 40px;border-radius:6px}
+.cambios-guardados .flecha{right:0}
+.cambio{padding:6px 8px;font-weight:600;color:#1f2328;border-bottom:1px solid #eef1f6}
+.cambio small{display:block;font-weight:400;color:#59636e;font-size:.72rem}
+.marcado-texto{color:#0969da!important}
+@media (max-width:420px){.historial{width:100%;border-right:0}}
+.con-menu{position:relative;padding-bottom:150px}
+.menu-contextual{position:absolute;left:30%;top:58px;width:68%;min-width:190px;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 8px 12px;box-shadow:0 8px 20px rgba(31,35,40,.18)}
+.contador{background:#d0d7de;color:#1f2328;border-radius:999px;padding:0 7px;font-size:.72rem}
+.cierre{margin-top:24px;background:#0d1117;color:#fff;border-radius:14px;padding:24px 20px;text-align:center}
+.cierre-logo{width:56px;height:auto}
+.cierre h2{font-size:1.3rem;letter-spacing:0;text-transform:none;color:#fff;margin:8px 0}
+.cierre p{margin:0 0 10px;color:#c9d1d9}
+.cierre-boton{display:inline-block;margin:8px 0 10px;background:#1f883d;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
+.cierre-boton:hover,.cierre-boton:focus-visible{filter:brightness(1.1);outline:2px solid #fff;outline-offset:2px}
+.cierre .cierre-nota{font-size:.82rem;color:#8b949e;margin:0}
+.paso .pie{font-size:.78rem;text-align:center;margin:0}
+</style>
+</head>
+<body class="guia">
+<main>
+<!--
+  Contenido de la guía https://michael77x.github.io/github/ (se edita a mano; generar.py le pone la cabecera,
+  el estilo y el pie, y la escribe en github/index.html). La carpeta empieza con «_» para que GitHub Pages
+  no la publique sola.
+  Todo se hace en la computadora (Michael, 15/12/2026): los dibujos son ventanas de computadora y se dice
+  «haz clic», no «toca».
+  Regla de los dibujos: los botones de GitHub van tal cual (en inglés, como se ven de verdad); el texto en
+  español dice qué significan. Lo que no importa en ese paso va en gris, como bloques sin texto.
+-->
+<header class="guia-cabecera">
+<h1>Crea tu primer repositorio gratis en solo 7 pasos</h1>
+<p>Un repositorio es tu carpeta en GitHub.</p>
+<p class="importante">💻 Importante: hazlo en tu computadora</p>
+</header>
+
+<section class="paso" id="paso-1">
+<span class="num">Paso 1</span>
+<h2>Instala GitHub Desktop</h2>
+<p>Es el programa que guarda tus archivos en GitHub. Abre <a href="https://desktop.github.com/">desktop.github.com</a> y haz clic en el botón verde <span class="boton-nombre">Download for Windows</span> («descargar para Windows»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página de GitHub Desktop, con el botón verde Download for Windows marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>desktop.github.com</b></span></div>
+  <div class="barra">
+    <span class="gh">GitHub Desktop</span>
+    <span class="opciones" aria-hidden="true"><i></i><i></i></span>
+  </div>
+  <div class="descarga">
+    <div class="gris-bloque" aria-hidden="true"><div class="linea" style="width:75%"></div><div class="linea" style="width:50%"></div></div>
+    <span class="boton-verde marcado">Download for Windows<span class="flecha">Haz clic aquí</span></span>
+  </div>
+</div>
+<p>Abre el archivo que se descargó: GitHub Desktop se instala solo y se abre.</p>
+<p class="pie">En Mac el botón dice <b>Download for macOS</b>: abre el archivo descargado y luego GitHub Desktop.</p>
+<p class="pie">GitHub está en inglés: aquí te traducimos cada botón.</p>
+</section>
+
+<section class="paso" id="paso-2">
+<span class="num">Paso 2</span>
+<h2>Crea tu cuenta en GitHub</h2>
+<p>En la bienvenida de GitHub Desktop, haz clic en <span class="boton-nombre">Create your free account</span> («crea tu cuenta gratis»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la bienvenida de GitHub Desktop, con el enlace Create your free account marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="app-texto">
+      <p class="app-h">Welcome to GitHub Desktop</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:90%;margin:0"></div></div>
+      <div class="app-botones gris" aria-hidden="true" style="margin-top:16px"><span class="gris-txt" style="width:130px;height:26px"></span><span class="gris-txt" style="width:90px;height:26px"></span></div>
+      <p class="app-enlace">New to GitHub? <span class="enlace-azul marcado">Create your free account.<span class="flecha">Haz clic aquí</span></span></p>
+    </div>
+    <div class="app-dibujo" aria-hidden="true"></div>
+  </div>
+</div>
+<p>Se abre tu navegador. Haz clic en <span class="boton-nombre">Continue with Google</span> («continuar con Google»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página para crear la cuenta en GitHub, con el botón Continue with Google marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>github.com/signup</b></span></div>
+  <div class="registro">
+    <div class="lado" aria-hidden="true"><div class="linea"></div><div class="linea corta"></div></div>
+    <div class="formulario">
+      <div class="linea titulo" aria-hidden="true"></div>
+      <span class="boton-claro marcado"><b class="g">G</b> Continue with Google<span class="flecha">Haz clic aquí</span></span>
+      <div class="gris" aria-hidden="true">
+        <span class="boton-claro"></span>
+        <span class="caja"></span><span class="caja"></span><span class="caja"></span>
+        <span class="verde"></span>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Escribe tu correo de Gmail y haz clic en <span class="boton-nombre">Siguiente</span>. Después, tu contraseña de Google y, en el permiso de Google, <span class="boton-nombre">Continuar</span>.</p>
+<div class="ventana" role="img" aria-label="Dibujo de la pantalla Acceder con Google: el campo del correo y el botón Siguiente, marcados">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>accounts.google.com</b></span></div>
+  <div class="google">
+    <div class="google-titulo"><b class="g">G</b> Acceder con Google</div>
+    <div class="google-cuerpo">
+      <div class="lado-g" aria-hidden="true"><div class="linea"></div><div class="linea corta"></div></div>
+      <div class="google-form">
+        <span class="campo-g marcado">Correo electrónico o teléfono<span class="flecha">Escribe tu Gmail</span></span>
+        <div class="google-botones">
+          <span class="gris-txt" aria-hidden="true"></span>
+          <span class="siguiente marcado">Siguiente<span class="flecha">Haz clic aquí</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="pie">Si ya tienes tu Gmail abierto en la computadora, Google solo te pide elegir tu cuenta.</p>
+<p>De vuelta en GitHub, escribe un nombre de usuario (sin espacios, por ejemplo <b>ana-escribe</b>) y haz clic en <span class="boton-nombre">Create account</span> («crear cuenta»). Si GitHub te pone un acertijo para comprobar que no eres un robot, resuélvelo.</p>
+<div class="ventana" role="img" aria-label="Dibujo del formulario de GitHub: el campo Username y el botón Create account, marcados">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>github.com/signup</b></span></div>
+  <div class="registro">
+    <div class="lado" aria-hidden="true"><div class="linea"></div><div class="linea corta"></div></div>
+    <div class="formulario">
+      <div class="gris" aria-hidden="true" style="margin-top:0"><span class="caja"></span></div>
+      <span class="etiqueta-campo">Username</span>
+      <span class="campo-usuario marcado">ana-escribe<span class="flecha">Tu nombre de usuario</span></span>
+      <div class="gris" aria-hidden="true" style="margin-top:44px"><span class="caja"></span></div>
+      <span class="boton-negro marcado">Create account<span class="flecha">Haz clic aquí</span></span>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="paso" id="paso-3">
+<span class="num">Paso 3</span>
+<h2>Entra con tu cuenta en GitHub Desktop</h2>
+<p>Vuelve a GitHub Desktop y haz clic en <span class="boton-nombre">Sign in to GitHub.com</span> («entrar a GitHub.com»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la ventana de bienvenida de GitHub Desktop, con el botón Sign in to GitHub.com marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="app-texto">
+      <p class="app-h">Welcome to GitHub Desktop</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:90%;margin:0"></div></div>
+      <div class="app-botones">
+        <span class="boton-azul marcado">Sign in to GitHub.com<span class="flecha">Haz clic aquí</span></span>
+        <span class="gris-txt" aria-hidden="true" style="width:90px;height:26px"></span>
+      </div>
+    </div>
+    <div class="app-dibujo" aria-hidden="true"></div>
+  </div>
+</div>
+<p>Se abre tu navegador: haz clic en <span class="boton-nombre">Continue</span> («continuar») y luego en el botón verde <span class="boton-nombre">Authorize desktop</span> («autorizar»). Si el navegador pregunta si quieres abrir GitHub Desktop, di que sí.</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página Authorize GitHub Desktop, con el botón verde Authorize desktop marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>github.com</b></span></div>
+  <div class="autorizar">
+    <p class="app-h">Authorize GitHub Desktop</p>
+    <div class="gris" aria-hidden="true" style="margin-top:8px"><span class="caja"></span><span class="caja"></span></div>
+    <div class="autorizar-botones">
+      <span class="gris-txt" aria-hidden="true" style="width:90px;height:30px"></span>
+      <span class="boton-verde marcado">Authorize desktop<span class="flecha">Haz clic aquí</span></span>
+    </div>
+  </div>
+</div>
+<p>De vuelta en GitHub Desktop, deja todo como está y haz clic en <span class="boton-nombre">Finish</span> («terminar»). ¡Listo!</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la pantalla Configure Git de GitHub Desktop, con el botón Finish marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="app-texto">
+      <p class="app-h">Configure Git</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:90%;margin:0"></div><span class="caja"></span><span class="caja"></span></div>
+      <div class="app-botones">
+        <span class="boton-azul marcado">Finish<span class="flecha">Haz clic aquí</span></span>
+      </div>
+    </div>
+    <div class="app-dibujo" aria-hidden="true"></div>
+  </div>
+</div>
+</section>
+
+<section class="paso" id="paso-4">
+<span class="num">Paso 4</span>
+<h2>Crea tu repositorio «mi-libro»</h2>
+<p>En GitHub Desktop, abre el menú <span class="boton-nombre">File</span> («archivo») y haz clic en <span class="boton-nombre">New repository…</span> («nuevo repositorio»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú File de GitHub Desktop, con la opción New repository marcada">
+  <div class="menu-app"><span class="menu-activo">File</span><span>Edit</span><span>View</span><span>Repository</span></div>
+  <div class="app-fondo">
+    <div class="desplegable">
+      <span class="opcion-menu marcado">New repository…<span class="flecha">Haz clic aquí</span></span>
+      <div class="gris" aria-hidden="true" style="margin-top:46px"><div class="linea" style="width:80%;margin:0"></div><div class="linea" style="width:65%;margin:0"></div><div class="linea" style="width:50%;margin:0"></div></div>
+    </div>
+  </div>
+</div>
+<p>Escribe el nombre <b>mi-libro</b> y haz clic en <span class="boton-nombre">Create repository</span> («crear repositorio»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la ventana Create a new repository: el nombre mi-libro y el botón Create repository, marcados">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Create a new repository</p>
+      <span class="etiqueta-campo">Name</span>
+      <span class="campo-usuario marcado">mi-libro<span class="flecha">Escribe el nombre</span></span>
+      <div class="gris" aria-hidden="true" style="margin-top:44px"><span class="caja"></span><span class="caja"></span></div>
+      <div class="dialogo-botones"><span class="boton-azul marcado">Create repository<span class="flecha">Haz clic aquí</span></span><span class="gris-txt" aria-hidden="true" style="width:70px;height:26px"></span></div>
+    </div>
+  </div>
+</div>
+<p>Ahora súbelo a GitHub: haz clic en <span class="boton-nombre">Publish repository</span> («publicar»). Deja marcada la casilla <span class="boton-nombre">Keep this code private</span> («mantenerlo privado») y vuelve a hacer clic en <span class="boton-nombre">Publish repository</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la ventana Publish repository: la casilla Keep this code private y el botón Publish repository, marcados">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Publish repository</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><span class="caja"></span><span class="caja"></span></div>
+      <span class="casilla marcado"><b>✓</b> Keep this code private<span class="flecha">Déjala marcada</span></span>
+      <div class="dialogo-botones" style="margin-top:46px"><span class="boton-azul marcado">Publish repository<span class="flecha">Haz clic aquí</span></span><span class="gris-txt" aria-hidden="true" style="width:70px;height:26px"></span></div>
+    </div>
+  </div>
+</div>
+<div class="aviso">🔒 <b>Tu repositorio, siempre privado:</b> así solo tú puedes verlo. Y no guardes ahí contraseñas ni datos personales.</div>
+</section>
+
+<section class="paso" id="paso-5">
+<span class="num">Paso 5</span>
+<h2>Guarda tu primer archivo</h2>
+<p>Haz clic en <span class="boton-nombre">Show in Explorer</span> («mostrar en el Explorador»): se abre la carpeta de tu repositorio.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop con el botón Show in Explorer marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo fila">
+      <div class="gris" aria-hidden="true" style="margin:0;flex:1"><div class="linea" style="width:85%;margin:0"></div><div class="linea" style="width:55%;margin:0"></div></div>
+      <span class="boton-claro-app marcado">Show in Explorer<span class="flecha">Haz clic aquí</span></span>
+    </div>
+  </div>
+</div>
+<p>Guarda en esa carpeta un archivo de texto, <b>capitulo-1.txt</b>, con tus primeras líneas, y una imagen, <b>portada.jpg</b>.</p>
+<div class="ventana" role="img" aria-label="Dibujo de la carpeta mi-libro con los archivos capitulo-1.txt y portada.jpg marcados">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">📁 <b>mi-libro</b></span></div>
+  <div class="carpeta">
+    <div class="archivo gris-archivo" aria-hidden="true">📁 .git</div>
+    <div class="archivos-marcados marcado">
+      <div class="archivo">📄 capitulo-1.txt</div>
+      <div class="archivo">🖼️ portada.jpg</div>
+      <span class="flecha">Tus archivos</span>
+    </div>
+  </div>
+</div>
+<p class="pie">Si ves una carpeta <b>.git</b>, no la toques: ahí GitHub guarda tu historial.</p>
+<p>Vuelve a GitHub Desktop: ya aparecen tus 2 archivos. Escribe en <span class="boton-nombre">Summary</span> («resumen») qué hiciste, por ejemplo <b>Primer capítulo</b>, y haz clic en <span class="boton-nombre">Commit 2 files to main</span> («guardar el cambio»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop: los dos archivos en la lista, el campo Summary y el botón Commit 2 files to main, marcados">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-cambios">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="lista-archivos">
+        <div class="archivo">☑ capitulo-1.txt</div>
+        <div class="archivo">☑ portada.jpg</div>
+      </div>
+      <div class="guardar">
+        <span class="campo-usuario marcado">Primer capítulo<span class="flecha">Escribe qué hiciste</span></span>
+        <span class="boton-azul ancho marcado">Commit 2 files to main<span class="flecha">Haz clic aquí</span></span>
+      </div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%;margin:0 0 8px"></div><div class="linea" style="width:50%;margin:0"></div></div>
+  </div>
+</div>
+<p>Por último, haz clic en <span class="boton-nombre">Push origin</span> («subir a GitHub»), arriba. Así tu cambio queda guardado también en internet.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la barra de arriba de GitHub Desktop con el botón Push origin marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="barra-app">
+    <div class="seccion-app gris-seccion" aria-hidden="true"><small>Current repository</small>mi-libro</div>
+    <div class="seccion-app gris-seccion ocultar-celular" aria-hidden="true"><small>Current branch</small>main</div>
+    <div class="seccion-app push marcado">⬆ Push origin <span class="contador">1 ↑</span><span class="flecha">Haz clic aquí</span></div>
+  </div>
+  <div class="app-fondo" style="min-height:60px" aria-hidden="true"></div>
+</div>
+<p class="pie">Cuando arriba vuelve a decir <b>Fetch origin</b>, ya está todo subido. GitHub Desktop llama <b>commit</b> a cada cambio guardado.</p>
+</section>
+
+<section class="paso" id="paso-6">
+<span class="num">Paso 6</span>
+<h2>Cambia el texto y la portada</h2>
+<p>Abre <b>capitulo-1.txt</b>, cambia el texto y guárdalo. Luego reemplaza <b>portada.jpg</b> por otra imagen con el mismo nombre.</p>
+<p>En GitHub Desktop verás qué cambió: en rojo lo que quitaste y en verde lo que agregaste.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop: el texto de antes en rojo y el nuevo en verde">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista ocultar-celular" aria-hidden="true">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="lista-archivos"><div class="archivo sel">capitulo-1.txt</div><div class="archivo">portada.jpg</div></div>
+    </div>
+    <div class="diferencias">
+      <p class="nombre-archivo">capitulo-1.txt</p>
+      <div class="linea-roja">− Capítulo 1: El comienzo</div>
+      <div class="linea-verde">+ Capítulo 1: Un nuevo comienzo</div>
+    </div>
+  </div>
+</div>
+<p>Con la imagen, verás la de antes (<span class="boton-nombre">Deleted</span>, «borrada») y la nueva (<span class="boton-nombre">Added</span>, «agregada»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop: la portada de antes con la palabra Deleted y la nueva con la palabra Added">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="imagenes">
+    <div class="imagen-cambio"><span class="rojo">Deleted</span><div class="foto-falsa antes">🖼️</div><small>la de antes</small></div>
+    <div class="imagen-cambio"><span class="verde-txt">Added</span><div class="foto-falsa ahora">🖼️</div><small>la nueva</small></div>
+  </div>
+</div>
+<p>Para terminar, escribe en <span class="boton-nombre">Summary</span> qué cambiaste, haz clic en <span class="boton-nombre">Commit 2 files to main</span> y luego en <span class="boton-nombre">Push origin</span>, igual que en el paso 5.</p>
+</section>
+
+<section class="paso" id="paso-7">
+<span class="num">Paso 7</span>
+<h2>Mira tu historial y vuelve atrás</h2>
+<p>Haz clic en <span class="boton-nombre">History</span> («historial»): ahí está cada cambio que guardaste. Haz clic en uno para ver qué cambió ese día.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la pestaña History de GitHub Desktop con la lista de cambios guardados">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista historial">
+      <div class="pestanas"><span>Changes</span><span class="pestana-activa marcado-texto">History</span></div>
+      <div class="cambios-guardados marcado">
+        <div class="cambio sel">Cambié la portada<small>hace 1 minuto</small></div>
+        <div class="cambio">Primer capítulo<small>hace 5 minutos</small></div>
+        <div class="cambio">Initial commit<small>hace 7 minutos</small></div>
+        <span class="flecha">Tus cambios guardados</span>
+      </div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%;margin:0 0 8px"></div><div class="linea" style="width:50%;margin:0"></div></div>
+  </div>
+</div>
+<p class="pie"><b>Initial commit</b> lo crea GitHub Desktop solo, al crear el repositorio.</p>
+<p>¿Te arrepentiste de un cambio? Haz clic derecho sobre él y elige <span class="boton-nombre">Revert changes in commit</span> («deshacer este cambio»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú que sale con clic derecho sobre un cambio, con la opción Revert changes in commit marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista historial con-menu">
+      <div class="pestanas"><span>Changes</span><span class="pestana-activa">History</span></div>
+      <div class="cambio sel">Cambié la portada<small>hace 1 minuto</small></div>
+      <div class="cambio">Primer capítulo<small>hace 5 minutos</small></div>
+      <div class="menu-contextual">
+        <div class="gris" aria-hidden="true" style="margin:0 0 8px"><div class="linea" style="width:70%;margin:0"></div><div class="linea" style="width:55%;margin:0"></div></div>
+        <span class="opcion-menu marcado">Revert changes in commit<span class="flecha">Haz clic aquí</span></span>
+        <div class="gris" aria-hidden="true" style="margin:44px 0 0"><div class="linea" style="width:65%;margin:0"></div><div class="linea" style="width:45%;margin:0"></div></div>
+      </div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%;margin:0 0 8px"></div><div class="linea" style="width:50%;margin:0"></div></div>
+  </div>
+</div>
+<p>Tus archivos vuelven a como estaban, y en el historial aparece un cambio nuevo que empieza con <b>Revert</b>. Haz clic en <span class="boton-nombre">Push origin</span> para subirlo a GitHub. Nada se pierde: siempre puedes volver a cualquier versión.</p>
+</section>
+
+<!-- Cierre. El botón va al enlace principal de Short.io (michael7x.s.gy/links → https://michael77x.github.io/), Michael 15/12/2026.
+     Los enlaces cortos se anotan en ../contenido/REDES.md («Short.io»). -->
+<section class="cierre" id="gracias">
+<img class="cierre-logo" src="../img/logo-blanco.svg" alt="Logo de Michael Rodríguez" width="56" height="55" loading="lazy">
+<h2>Gracias por llegar hasta el final 🙌</h2>
+<p>Hoy diste un paso que mucha gente deja para mañana: tu primer repositorio ya está guardado, con todo su historial.</p>
+<p>Esta guía es gratis y la hice con mucho cariño. Si te sirvió, la mejor forma de agradecerme es visitar mi página y saludarme.</p>
+<a class="cierre-boton" href="https://michael7x.s.gy/links">Visita mi página →</a>
+<p class="cierre-nota">Ahí está mi Telegram para escribirme, mis redes, y mis libros, audiolibros y cursos.</p>
+</section>
+
+<footer>© Michael Rodríguez</footer>
+</main>
+</body>
+</html>

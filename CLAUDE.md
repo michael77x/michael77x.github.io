@@ -64,6 +64,30 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   renombran ni se quitan.** Si alguna vez hace falta, primero se cambian en `../contenido/REDES.md` («Short.io») y en
   lo publicado.
 
+## Guía de GitHub (`/github/`, para el reel 22; 15/12/2026)
+
+- Paso a paso para quien nunca programó. El contenido está en `_guias/github.html` (se edita a mano; la carpeta
+  con «_» no la publica GitHub Pages) y `generar.py` (`GUIAS`, `CSS_GUIA`) arma `github/index.html`. Solo en español.
+- **Usa los colores de GitHub, no la paleta del sitio** (Michael): gris claro, negro #0d1117 en la cabecera, verde
+  #1f883d en los pasos y azul #0969da para marcar el botón.
+- **Todo en la computadora**: «haz clic», no «toca». **Directo al paso 1**: sin el nombre de Michael arriba y con
+  una cabecera chica.
+- **Título (Michael):** «Crea tu primer repositorio gratis en solo 7 pasos», con «Un repositorio es tu carpeta en
+  GitHub» y «💻 Importante: hazlo en tu computadora». Se dice **«repositorio»** (explicado arriba), no «proyecto».
+- **Orden** (Michael): 1) instalar GitHub Desktop, 2) crear la cuenta desde su bienvenida («Create your free
+  account» → Continue with Google), 3) entrar con «Sign in to GitHub.com», 4) a 7) el proyecto «mi-libro».
+  Referencia de las pantallas: un video de YouTube del 21/12/2025 que Michael tiene en Descargas (no se publica).
+- **Poco texto.** Pantallas **dibujadas en HTML/CSS, no capturas**, solo con lo necesario: el botón del paso
+  marcado, y lo demás en gris y sin texto, para que sirvan aunque GitHub cambie su página. Los botones van en inglés,
+  como se ven de verdad, y el texto en español dice qué significan.
+
+- **Cierre (Michael, versión «B»):** recuadro oscuro con el logo («g» blanca, `img/logo-blanco.svg`, no la foto),
+  «Gracias por llegar hasta el final 🙌», «…la mejor forma de agradecerme es visitar mi página y saludarme», botón
+  «Visita mi página →» a **`https://michael7x.s.gy/links`** (el enlace principal, no uno nuevo) y la nota con Telegram,
+  redes, libros, audiolibros y cursos.
+- Los botones y pantallas se comprobaron con el video y con capturas de Michael en un repositorio de prueba
+  «mi-libro» (15/12/2026).
+
 ## Enlaces que ya están
 
 - Curso en Hotmart: https://go.hotmart.com/E108277765H
