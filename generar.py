@@ -51,6 +51,7 @@ MARCAS = {
     "tiktok": ("#000", "#fff"), "instagram": ("linear-gradient(45deg,#f09433,#dc2743,#bc1888)", "#fff"),
     "facebook": ("#1877f2", "#fff"), "linkedin": ("#0a66c2", "#fff"), "threads": ("#000", "#fff"),
     "x": ("#000", "#fff"),
+    "guía": ("#6f42c1", "#fff"),  # el morado del ícono de GitHub Desktop, para el botón de la guía de GitHub
 }
 
 
@@ -139,6 +140,9 @@ def pagina(cod, L):
         secciones += f'<h2>{escape(L["seccion_libros"])}</h2>\n{items(L["libros"], L["pronto"], prefijo)}\n'
     if L.get("podcasts"):
         secciones += f'<h2>{escape(L["seccion_podcast"])}</h2>\n{items(L["podcasts"], L["pronto"], prefijo)}\n'
+    # Guías gratis (solo en español por ahora): /github/, la del reel 22.
+    if L.get("guias"):
+        secciones += f'<h2>{escape(L["seccion_guias"])}</h2>\n{items(L["guias"], L["pronto"], prefijo)}\n'
     return f"""<!doctype html>
 <html lang="{cod}">
 <head>
@@ -196,8 +200,8 @@ body.guia main{padding-top:12px}
 .guia-cabecera h1{font-size:1.1rem;line-height:1.3;margin:0 0 2px}
 .guia-cabecera p{margin:0;font-size:.85rem;color:#c9d1d9}
 .guia-cabecera .importante{margin-top:6px;font-weight:700;color:#ffdf5d}
-.paso{scroll-margin-top:16px;background:var(--tarjeta);border:1px solid var(--borde);border-top:5px solid #1f883d;border-radius:12px;padding:18px;margin-top:20px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
-.num{display:inline-block;background:#1f883d;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.paso{scroll-margin-top:16px;background:var(--tarjeta);border:1px solid var(--borde);border-top:5px solid #6f42c1;border-radius:12px;padding:18px;margin-top:20px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
+.num{display:inline-block;background:#6f42c1;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
 .paso h2{font-size:1.2rem;letter-spacing:0;text-transform:none;color:var(--texto);margin:8px 0 6px}
 .paso p{margin:0 0 12px;color:var(--suave)}
 .paso a{color:var(--texto)}
@@ -332,7 +336,7 @@ body.guia main{padding-top:12px}
 .cierre-logo{width:56px;height:auto}
 .cierre h2{font-size:1.3rem;letter-spacing:0;text-transform:none;color:#fff;margin:8px 0}
 .cierre p{margin:0 0 10px;color:#c9d1d9}
-.cierre-boton{display:inline-block;margin:8px 0 10px;background:#1f883d;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
+.cierre-boton{display:inline-block;margin:8px 0 10px;background:#6f42c1;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
 .cierre-boton:hover,.cierre-boton:focus-visible{filter:brightness(1.1);outline:2px solid #fff;outline-offset:2px}
 .cierre .cierre-nota{font-size:.82rem;color:#8b949e;margin:0}
 .paso .pie{font-size:.78rem;text-align:center;margin:0}

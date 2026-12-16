@@ -135,6 +135,22 @@
             }
           ]
         }
+      ],
+      "seccion_guias": "Guías gratis",
+      "guias": [
+        {
+          "titulo": "Crea tu primer repositorio gratis en solo 7 pasos",
+          "texto": "Guía paso a paso para guardar tus archivos en GitHub, aunque nunca hayas programado.",
+          "imagen": "img/guia-github.jpg",
+          "ancla": "guias",
+          "botones": [
+            {
+              "texto": "Ver la guía",
+              "url": "https://michael77x.github.io/github/",
+              "principal": true
+            }
+          ]
+        }
       ]
     },
     "en": {

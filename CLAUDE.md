@@ -68,8 +68,8 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 
 - Paso a paso para quien nunca programó. El contenido está en `_guias/github.html` (se edita a mano; la carpeta
   con «_» no la publica GitHub Pages) y `generar.py` (`GUIAS`, `CSS_GUIA`) arma `github/index.html`. Solo en español.
-- **Usa los colores de GitHub, no la paleta del sitio** (Michael): gris claro, negro #0d1117 en la cabecera, verde
-  #1f883d en los pasos y azul #0969da para marcar el botón.
+- **Usa los colores de GitHub, no la paleta del sitio** (Michael): gris claro, negro #0d1117 en la cabecera, morado
+  #6f42c1 (el del ícono de GitHub Desktop; Michael, 16/12/2026) en los pasos y en el botón del cierre, verde #1f883d solo en los botones dibujados que GitHub muestra así y azul #0969da para marcar el botón.
 - **Todo en la computadora**: «haz clic», no «toca». **Directo al paso 1**: sin el nombre de Michael arriba y con
   una cabecera chica.
 - **Título (Michael):** «Crea tu primer repositorio gratis en solo 7 pasos», con «Un repositorio es tu carpeta en
@@ -87,6 +87,11 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   redes, libros, audiolibros y cursos.
 - Los botones y pantallas se comprobaron con el video y con capturas de Michael en un repositorio de prueba
   «mi-libro» (15/12/2026).
+
+- **Tarjeta en la página en español (16/12/2026):** sección «Guías gratis» (`guias` y `seccion_guias` en
+  `datos.json`), después de «Podcast», con el ancla `#guias`, la imagen `img/guia-github.jpg` (el logo de GitHub,
+  el «mark-github» de Primer Octicons, en blanco, y «GitHub en 7 pasos» sobre #0d1117, 320×320) y el botón «Ver la guía» en el morado del ícono de GitHub Desktop, #6f42c1 (`"guía"` en `MARCAS`).
+  Una guía nueva se suma como otra tarjeta en `guias`.
 
 ## Enlaces que ya están
 
