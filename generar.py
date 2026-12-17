@@ -427,7 +427,7 @@ GUIAS = {
                        "guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.",
     },
     "ia": {
-        "titulo": "Haz que la IA trabaje en tu libro en 6 pasos · Michael Rodríguez",
+        "titulo": "Haz que la IA trabaje contigo en 6 pasos · Michael Rodríguez",
         "descripcion": "El siguiente nivel de la guía de GitHub: con la app de Claude o con Codex, la IA lee y corrige "
                        "los archivos de tu carpeta, y tú decides qué se queda. Para quien nunca programó.",
     },
