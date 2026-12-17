@@ -87,7 +87,7 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 - **Cierre (Michael, versión «B»):** recuadro oscuro con el logo («g» blanca, `img/logo-blanco.svg`, no la foto),
   «Gracias por llegar hasta el final 🙌», «…la mejor forma de agradecerme es visitar mi página y saludarme», botón
   «Visita mi página →» a **`https://michael7x.s.gy/links`** (el enlace principal, no uno nuevo) y la nota con Telegram,
-  redes, libros, audiolibros y cursos.
+  redes, libros, audiolibros, cursos y podcast (sin «mis libros»; 16/12/2026).
 - Los botones y pantallas se comprobaron con el video y con capturas de Michael en un repositorio de prueba
   «mi-libro» (15/12/2026).
 
@@ -113,7 +113,7 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   vemos por Telegram». Sin precio en la página.
 - **La guía de GitHub termina con «🚀 Siguiente nivel»**, que lleva a `/ia/`.
 - **Tarjeta en la página en español:** la segunda de «Guías gratis», ancla `#guia-ia`, imagen `img/guia-ia.jpg`
-  («IA · Claude o Codex · en 6 pasos» en blanco y gris, sin logos de las marcas) y botón negro #0d1117 (`"color"` en `datos.json`,
+  («IA · Claude o Codex · en 6 pasos» en blanco sobre azul petróleo, sin logos de las marcas) y botón azul petróleo #0e7490 (`"color"` en `datos.json`,
   que gana sobre `MARCAS`).
 
 ## Enlaces que ya están
