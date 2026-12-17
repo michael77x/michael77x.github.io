@@ -104,8 +104,9 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   comentario del principio de `_guias/ia.html`.
 - **6 pasos y un recuadro de consejos** (Michael: «menos pasos mejor, pero que enseñen en verdad»). No hay regla de 7.
 - **Botones «Uso Claude» / «Uso Codex»** en el paso 1: lo que es de una sola app va en `solo-claude` o `solo-codex`.
-- **Color de la guía: azul petróleo #0e7490** (Michael, 16/12/2026) en la cabecera, el cierre (con el botón blanco),
-  el enlace de «Antes» y la tarjeta. Cada guía tiene su clase en el `<body>` (`guia-github`, `guia-ia`).
+- **Color de la guía: azul petróleo #0e7490** (Michael, 16/12/2026) en la cabecera, el cierre (con el botón blanco)
+  y la tarjeta. **Lo que lleva a la otra guía va en el color de esa guía** (Michael): «Siguiente nivel» de la guía
+  de GitHub en azul petróleo; el enlace de «Antes» de esta, en morado. Cada guía tiene su clase en el `<body>` (`guia-github`, `guia-ia`).
 - **Cada app con su color** (Michael), en los pasos: Claude su naranja (#d97757; #b5532f con texto blanco), Codex negro (#0d0d0d).
   Antes de elegir, el morado de la guía de GitHub.
 - **Al final:** recuadro «Consejos» (con el aviso real de Codex «Allow ChatGPT to use Bloc de notas?» y Deny marcado)
