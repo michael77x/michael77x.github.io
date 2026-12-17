@@ -68,7 +68,7 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 
 - Paso a paso para quien nunca programó. El contenido está en `_guias/github.html` (se edita a mano; la carpeta
   con «_» no la publica GitHub Pages) y `generar.py` (`GUIAS`, `CSS_GUIA`) arma `github/index.html`. Solo en español.
-- **Usa los colores de GitHub, no la paleta del sitio** (Michael): gris claro, negro #0d1117 en la cabecera, morado
+- **Usa los colores de GitHub, no la paleta del sitio** (Michael): gris claro, morado #6f42c1 en la cabecera y el cierre (Michael, 16/12/2026: «es el color predominante de esa guía»), morado
   #6f42c1 (el del ícono de GitHub Desktop; Michael, 16/12/2026) en los pasos y en el botón del cierre, verde #1f883d solo en los botones dibujados que GitHub muestra así y azul #0969da para marcar el botón.
 - **En las guías, los enlaces a otros sitios se abren en otra pestaña** (Michael, 16/12/2026), para no perder la
   guía: `generar.py` les pone `target="_blank"` solo. Los que llevan al sitio de Michael (directo o por
@@ -93,7 +93,7 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 
 - **Tarjeta en la página en español (16/12/2026):** sección «Guías gratis» (`guias` y `seccion_guias` en
   `datos.json`), después de «Podcast», con el ancla `#guias`, la imagen `img/guia-github.jpg` (el logo de GitHub,
-  el «mark-github» de Primer Octicons, en blanco, y «GitHub en 7 pasos» sobre #0d1117, 320×320) y el botón «Ver la guía» en el morado del ícono de GitHub Desktop, #6f42c1 (`"guía"` en `MARCAS`).
+  el «mark-github» de Primer Octicons, en blanco, y «GitHub en 7 pasos» sobre el morado #6f42c1, 320×320) y el botón «Ver la guía» en el morado del ícono de GitHub Desktop, #6f42c1 (`"guía"` en `MARCAS`).
   Una guía nueva se suma como otra tarjeta en `guias`.
 
 ## Guía de IA (`/ia/`, para el reel 23; en armado desde el 16/12/2026)
@@ -104,7 +104,9 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   comentario del principio de `_guias/ia.html`.
 - **6 pasos y un recuadro de consejos** (Michael: «menos pasos mejor, pero que enseñen en verdad»). No hay regla de 7.
 - **Botones «Uso Claude» / «Uso Codex»** en el paso 1: lo que es de una sola app va en `solo-claude` o `solo-codex`.
-- **Cada app con su color** (Michael): Claude su naranja (#d97757; #b5532f con texto blanco), Codex negro (#0d0d0d).
+- **Color de la guía: azul petróleo #0e7490** (Michael, 16/12/2026) en la cabecera, el cierre (con el botón blanco),
+  el enlace de «Antes» y la tarjeta. Cada guía tiene su clase en el `<body>` (`guia-github`, `guia-ia`).
+- **Cada app con su color** (Michael), en los pasos: Claude su naranja (#d97757; #b5532f con texto blanco), Codex negro (#0d0d0d).
   Antes de elegir, el morado de la guía de GitHub.
 - **Al final:** recuadro «Consejos» (con el aviso real de Codex «Allow ChatGPT to use Bloc de notas?» y Deny marcado)
   y el mismo cierre «B» de la guía de GitHub. Antes del cierre, un bloque sencillo (Michael: «si desea que le enseñe,

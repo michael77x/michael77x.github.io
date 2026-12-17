@@ -413,8 +413,19 @@ body[data-app="codex"] .num{background:#0d0d0d}
 .nivel .nivel-titulo{font-weight:700;font-size:1.05rem}
 .nivel a{display:inline-block;background:#6f42c1;color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none}
 .nivel a:hover,.nivel a:focus-visible{filter:brightness(1.1);outline:2px solid #6f42c1;outline-offset:2px}
-body[data-app="claude"] .cierre-boton{background:#b5532f}
-body[data-app="codex"] .cierre-boton{background:#fff;color:#0d1117}
+/* Cada guía con su color en la cabecera y el cierre (Michael, 16/12/2026): GitHub morado, IA azul petróleo. */
+.guia-github .guia-cabecera,.guia-github .cierre{background:#6f42c1}
+.guia-github .guia-cabecera p,.guia-github .cierre p{color:#f0e9fb}
+.guia-github .cierre .cierre-nota{color:#ddd0f2}
+.guia-github .cierre-boton{background:#fff;color:#6f42c1}
+.guia-ia .guia-cabecera,.guia-ia .cierre{background:#0e7490}
+.guia-ia .guia-cabecera p,.guia-ia .cierre p{color:#e3f4f8}
+.guia-ia .guia-cabecera .importante{color:#fff3a0}
+.guia-ia .cierre .cierre-nota{color:#d8f0f5}
+.guia-ia .cierre-boton{background:#fff;color:#0e7490}
+.guia-ia .paso{border-top-color:#0e7490}
+.guia-ia .num{background:#0e7490}
+.guia-ia .antes a{color:#0e7490}
 body[data-app="claude"] .solo-codex,body[data-app="codex"] .solo-claude{display:none}
 @media (max-width:420px){.eleccion{grid-template-columns:1fr}}
 .paso .pie{font-size:.78rem;text-align:center;margin:0}
@@ -462,7 +473,7 @@ def guia(nombre, G):
 <meta name="twitter:card" content="summary">
 <style>{CSS}{CSS_GUIA}</style>
 </head>
-<body class="guia">
+<body class="guia guia-{nombre}">
 <main>
 {contenido}
 <footer>© {escape(D["nombre"])}</footer>
