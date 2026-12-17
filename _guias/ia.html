@@ -1,0 +1,306 @@
+<!--
+  Contenido de la guía https://michael77x.github.io/ia/ (se edita a mano; generar.py le pone la cabecera, el estilo
+  y el pie, y la escribe en ia/index.html). Es el siguiente nivel de la guía de GitHub (/github/) y va enlazada desde
+  el reel 23. Mismas reglas que esa guía: todo en la computadora («haz clic»), pantallas dibujadas y no capturas,
+  botones en inglés tal como se ven y el texto en español dice qué significan.
+  Claude o Codex (Michael, 16/12/2026): los botones del paso 1 eligen la app; lo que es solo de una va en
+  class="solo-claude" o class="solo-codex". Sin JavaScript se ven las dos. #codex en la dirección elige Codex.
+  Datos comprobados el 16/12/2026:
+  - Claude: la pestaña Code necesita Pro, Max, Ultra, Team o Enterprise (code.claude.com/docs/en/desktop-quickstart);
+    en Windows, la primera vez pide Git para Windows (code.claude.com/docs/en/desktop).
+  - Codex: incluido en todos los planes de ChatGPT, también el gratis y Go, con límites según el plan
+    (help.openai.com/en/articles/11369540). En la app de ChatGPT es una vista aparte que se elige en el menú; no es
+    la pestaña «Work» (help.openai.com/en/articles/20001275).
+-->
+<header class="guia-cabecera">
+<h1>Haz que la IA trabaje en tu libro en solo 6 pasos</h1>
+<p>La IA lee y corrige los archivos de tu carpeta mi-libro. Tú decides qué se queda.</p>
+<p class="importante">💻 Importante: hazlo en tu computadora</p>
+</header>
+
+<aside class="antes">
+<p><b>Antes, haz la guía de GitHub.</b> Aquí usamos la carpeta <b>mi-libro</b> que creaste en ella.</p>
+<a href="../github/">Ir a la guía de GitHub →</a>
+</aside>
+
+<section class="paso" id="paso-1">
+<span class="num">Paso 1</span>
+<h2>Elige tu IA</h2>
+<p>Las dos hacen lo mismo: abren tu carpeta, leen tus archivos y los cambian solo si se lo pides. Elige una y la guía sigue con ella:</p>
+<div class="eleccion" role="group" aria-label="Elige tu IA">
+  <button type="button" class="elegir" data-elige="claude" aria-pressed="false">
+    <span class="elegir-nombre">Uso Claude</span>
+    <span class="elegir-de">De Anthropic, en la app de Claude</span>
+    <span class="elegir-plan">Necesitas el plan <b>Pro</b> o uno superior.</span>
+  </button>
+  <button type="button" class="elegir" data-elige="codex" aria-pressed="false">
+    <span class="elegir-nombre">Uso Codex</span>
+    <span class="elegir-de">De OpenAI, en la app de ChatGPT</span>
+    <span class="elegir-plan">Funciona incluso con la cuenta <b>gratis</b>, aunque te deja usarlo menos. Con <b>Plus</b> o superior, más.</span>
+  </button>
+</div>
+<p class="pie">Los planes y precios cambian seguido: revísalos en <a href="https://claude.com/pricing">claude.com/pricing</a> o <a href="https://chatgpt.com/pricing">chatgpt.com/pricing</a> antes de pagar.</p>
+</section>
+
+<section class="paso" id="paso-2">
+<span class="num">Paso 2</span>
+<h2>Descarga la app</h2>
+<div class="solo-claude">
+<p>Abre <a href="https://claude.com/download">claude.com/download</a> y haz clic en <span class="boton-nombre">Download for Windows</span> («descargar para Windows»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página de descarga de Claude, con el botón Download for Windows marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>claude.com/download</b></span></div>
+  <div class="barra"><span class="gh">Download Claude</span><span class="opciones" aria-hidden="true"><i></i><i></i></span></div>
+  <div class="descarga">
+    <div class="gris-bloque" aria-hidden="true"><div class="linea" style="width:70%"></div></div>
+    <span class="boton-negro boton-centro marcado">Download for Windows<span class="flecha">Haz clic aquí</span></span>
+  </div>
+</div>
+<p>Abre el archivo que se descargó: la app de Claude se instala sola.</p>
+<p class="pie">En Mac, busca <b>macOS</b> en esa misma página y haz clic en <b>Download</b>.</p>
+</div>
+<div class="solo-codex">
+<p>Codex viene dentro de la app de ChatGPT. Abre <a href="https://chatgpt.com/download">chatgpt.com/download</a> y haz clic en <span class="boton-nombre">Download for Windows</span> («descargar para Windows»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página de descarga de ChatGPT, con el botón Download for Windows marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>chatgpt.com/download</b></span></div>
+  <div class="barra"><span class="gh">ChatGPT</span><span class="opciones" aria-hidden="true"><i></i><i></i></span></div>
+  <div class="descarga">
+    <div class="gris-bloque" aria-hidden="true"><div class="linea" style="width:70%"></div></div>
+    <span class="boton-negro boton-centro marcado">Download for Windows<span class="flecha">Haz clic aquí</span></span>
+  </div>
+</div>
+<p>Abre el archivo que se descargó: Windows instala la app de ChatGPT desde la Microsoft Store. Cuando termine, ábrela desde el menú Inicio.</p>
+<p class="pie">En Mac, la misma página te ofrece la app para Mac.</p>
+</div>
+</section>
+
+<section class="paso" id="paso-3">
+<span class="num">Paso 3</span>
+<h2><span class="solo-claude">Entra y abre Code</span><span class="solo-codex">Entra y abre Codex</span></h2>
+<div class="solo-claude">
+<p>Abre la app de Claude e inicia sesión con tu cuenta, la misma de claude.ai.</p>
+<p>Arriba a la izquierda, haz clic en el ícono <span class="boton-nombre">&lt;/&gt;</span>: es <b>Code</b> («código»), donde Claude trabaja con tus carpetas.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la app de Claude, con el ícono de Code marcado arriba a la izquierda">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="lateral">
+    <div class="lateral-col">
+      <div class="iconos"><span class="icono" aria-hidden="true"></span><span class="icono activo marcado"><code>&lt;/&gt;</code><span class="flecha">Haz clic aquí</span></span></div>
+      <div class="gris" aria-hidden="true" style="margin-top:46px"><div class="linea" style="width:80%;margin:0"></div><div class="linea" style="width:60%;margin:0"></div><div class="linea" style="width:70%;margin:0"></div></div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%"></div><div class="linea" style="width:50%"></div></div>
+  </div>
+</div>
+<p class="pie">Si pones el mouse encima, el ícono dice «Code». Si te pide mejorar tu plan, es porque Code necesita el plan Pro o uno superior.</p>
+<div class="aviso">🔧 <b>¿Te sale «Git is required»?</b> Git es lo que guarda las versiones de tus archivos, y Claude necesita tenerlo en Windows. Abre <a href="https://git-scm.com/install/windows">git-scm.com/install/windows</a>, haz clic en <b>Click here to download</b> y abre el archivo. Deja todo como está: <b>Next</b> en cada pantalla y al final <b>Install</b>. Después cierra Claude y vuelve a abrirlo.</div>
+</div>
+<div class="solo-codex">
+<p>Abre la app de ChatGPT e inicia sesión con tu cuenta de ChatGPT.</p>
+<p>Arriba a la izquierda, haz clic en <span class="boton-nombre">ChatGPT ▾</span> y elige <span class="boton-nombre">Codex</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú de la app de ChatGPT, con la opción Codex marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <span class="menu-nombre">ChatGPT ▾</span>
+    <div class="desplegable">
+      <div class="gris" aria-hidden="true" style="margin:0 0 10px"><div class="linea" style="width:60%;margin:0"></div></div>
+      <span class="opcion-menu marcado">Codex<span class="flecha">Haz clic aquí</span></span>
+      <div style="height:34px" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+<p>Cuando arriba dice <b>Codex</b> y en el centro <b>What should we build?</b> («¿qué construimos?»), ya estás en Codex.</p>
+<p class="pie">No uses la pestaña <b>Work</b> de ChatGPT: para trabajar en tu carpeta, siempre Codex. Si te pide verificar tu número de teléfono, es normal.</p>
+</div>
+</section>
+
+<section class="paso" id="paso-4">
+<span class="num">Paso 4</span>
+<h2>Abre tu carpeta mi-libro</h2>
+<div class="solo-claude">
+<p>Debajo del cuadro de texto, haz clic en el botón de la carpeta 📁 y elige <span class="boton-nombre">Abrir una carpeta</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude con el menú de la carpeta abierto y la opción Abrir una carpeta marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="cuadro-texto" aria-hidden="true"></div>
+    <div class="fila-app"><span class="chip">📁 ▾</span><span class="chip apagado" aria-hidden="true">&nbsp;</span></div>
+    <div class="desplegable" style="margin-top:6px">
+      <div class="gris" aria-hidden="true" style="margin:0 0 10px"><div class="linea" style="width:55%;margin:0"></div></div>
+      <span class="opcion-menu marcado">Abrir una carpeta<span class="flecha">Haz clic aquí</span></span>
+      <div class="gris" aria-hidden="true" style="margin-top:46px"><div class="linea" style="width:70%;margin:0"></div><div class="linea" style="width:50%;margin:0"></div></div>
+    </div>
+  </div>
+</div>
+<p>Busca tu carpeta: está en <b>Documentos › GitHub › mi-libro</b>. Elígela.</p>
+<p>Al lado tiene que decir <span class="boton-nombre">Local</span>, es decir, en tu computadora. Si dice <b>Nube</b>, haz clic ahí y elige Local.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude con la carpeta mi-libro elegida y Local marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo" style="padding-bottom:46px">
+    <div class="cuadro-texto" aria-hidden="true"></div>
+    <div class="fila-app"><span class="chip">📁 mi-libro ▾</span><span class="chip marcado">💻 Local ▾<span class="flecha">Debe decir Local</span></span></div>
+  </div>
+</div>
+</div>
+<div class="solo-codex">
+<p>Debajo del cuadro de texto, haz clic en <span class="boton-nombre">Choose project</span> («elegir proyecto»).</p>
+<p>Se abre <b>Create project</b> («crear proyecto»). Haz clic en <span class="boton-nombre">Add folder</span> («agregar carpeta») y busca tu carpeta: está en <b>Documentos › GitHub › mi-libro</b>. Luego haz clic en <span class="boton-nombre">Create project</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la ventana Create project de Codex, con la carpeta mi-libro agregada y el botón Create project marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Create project</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:100%;height:26px;margin:0"></div></div>
+      <span class="etiqueta-campo">Source folders</span>
+      <div class="fila-carpeta">📁 mi-libro</div>
+      <div class="fila-carpeta apagado">＋ Add folder</div>
+      <div class="app-botones" style="justify-content:flex-end"><span class="boton-negro boton-centro marcado">Create project<span class="flecha">Haz clic aquí</span></span></div>
+    </div>
+  </div>
+</div>
+<p>Listo cuando arriba dice <b>What should we build in mi-libro?</b> («¿qué construimos en mi-libro?») y debajo del cuadro, <b>This computer · mi-libro</b>.</p>
+</div>
+<p class="pie">¿No encuentras la carpeta? En GitHub Desktop, haz clic en <b>Show in Explorer</b>: se abre mi-libro y arriba ves dónde está.</p>
+<p class="pie">Si la app te pregunta si confías en esa carpeta, acepta: es tuya.</p>
+</section>
+
+<section class="paso" id="paso-5">
+<span class="num">Paso 5</span>
+<h2>Haz tu primer pedido</h2>
+<p>Escríbele como se lo pedirías a una persona y presiona Enter. Copia uno de estos para empezar:</p>
+<div class="ejemplos">
+  <div class="ejemplo"><span>Revisa la ortografía de capitulo-1.txt y corrígela</span><button type="button" class="copiar">Copiar</button></div>
+  <div class="ejemplo"><span>Hazme un resumen de lo que llevo escrito</span><button type="button" class="copiar">Copiar</button></div>
+</div>
+<p class="pie">El segundo solo te responde: no cambia ningún archivo.</p>
+<div class="solo-claude">
+<p>Claude lee tu archivo, lo corrige y te cuenta qué hizo. Abajo ves qué archivo cambió: <span class="mas">+1</span> es lo que agregó y <span class="menos">−1</span> lo que quitó.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude después del pedido, con la tarjeta del archivo cambiado marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="chat">
+    <div class="burbuja">Revisa la ortografía de capitulo-1.txt y corrígela</div>
+    <div class="gris" aria-hidden="true" style="margin-top:14px"><div class="linea" style="width:90%;margin:0"></div><div class="linea" style="width:65%;margin:0"></div></div>
+    <div class="tarjeta-cambio marcado"><span>📄 capitulo-1.txt <span class="mas">+1</span> <span class="menos">−1</span></span><span class="suave">Deshacer</span><span class="flecha">Lo que cambió</span></div>
+  </div>
+</div>
+</div>
+<div class="solo-codex">
+<p>Codex lee tu archivo, lo corrige y te cuenta qué hizo. Arriba a la derecha, en <span class="boton-nombre">Changes</span> («cambios»), ves cuánto cambió: <span class="mas">+1</span> es lo que agregó y <span class="menos">−1</span> lo que quitó.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Codex después del pedido, con el panel Changes marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="chat chat-con-panel">
+    <div class="chat-col">
+      <div class="burbuja">Revisa la ortografía de capitulo-1.txt y corrígela</div>
+      <div class="gris" aria-hidden="true" style="margin-top:14px"><div class="linea" style="width:90%;margin:0"></div><div class="linea" style="width:65%;margin:0"></div></div>
+    </div>
+    <div class="panel-codex marcado"><b>Changes</b><br>mi-libro <span class="mas">+1</span> <span class="menos">−1</span><span class="flecha">Lo que cambió</span></div>
+  </div>
+</div>
+</div>
+<p class="pie">Si te sugiere hacer «commit», no hace falta: en el paso 6 lo guardas tú con GitHub Desktop.</p>
+</section>
+
+<section class="paso" id="paso-6">
+<span class="num">Paso 6</span>
+<h2>Mira qué cambió y decide</h2>
+<p>Abre GitHub Desktop, en tu repositorio mi-libro. En <span class="boton-nombre">Changes</span> ves el archivo que cambió la IA: en rojo lo que quitó y en verde lo que puso.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop: la línea con errores en rojo y la corregida en verde">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista ocultar-celular" aria-hidden="true">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="lista-archivos"><div class="archivo sel">capitulo-1.txt</div></div>
+    </div>
+    <div class="diferencias">
+      <p class="nombre-archivo">capitulo-1.txt</p>
+      <div class="linea-roja">− Esta es una nueba istoria.</div>
+      <div class="linea-verde">+ Esta es una nueva historia.</div>
+    </div>
+  </div>
+</div>
+<p>Léelo con calma y decide:</p>
+<p><b>✅ ¿Te gusta? Guárdalo.</b> Escribe en Summary qué cambió, por ejemplo <b>Corregí la ortografía</b>, haz clic en <span class="boton-nombre">Commit 1 file to main</span> y luego en <span class="boton-nombre">Push origin</span>, igual que en el <a href="../github/#paso-5">paso 5 de la guía de GitHub</a>.</p>
+<p><b>↩️ ¿No te gusta? Vuelve a como estaba.</b> Haz clic derecho sobre el archivo y elige <span class="boton-nombre">Discard changes…</span> («descartar los cambios»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú que sale con clic derecho sobre el archivo, con la opción Discard changes marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista historial con-menu">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="cambio sel">capitulo-1.txt</div>
+      <div class="menu-contextual">
+        <span class="opcion-menu marcado">Discard changes…<span class="flecha">Haz clic aquí</span></span>
+        <div class="gris" aria-hidden="true" style="margin:44px 0 0"><div class="linea" style="width:65%;margin:0"></div><div class="linea" style="width:45%;margin:0"></div></div>
+      </div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%;margin:0 0 8px"></div><div class="linea" style="width:50%;margin:0"></div></div>
+  </div>
+</div>
+<p>En la ventana <b>Confirm Discard Changes</b> («confirmar»), haz clic en <span class="boton-nombre">Discard Changes</span>. Tu archivo vuelve a como estaba antes del pedido.</p>
+<p class="pie">No te preocupes: GitHub Desktop manda lo descartado a la Papelera de reciclaje, por si te arrepientes.</p>
+<p class="pie solo-claude">Atajo: en la tarjeta del cambio, Claude tiene un botón <b>Deshacer</b> que hace lo mismo.</p>
+</section>
+
+<section class="consejos" id="consejos">
+<h2>💡 Consejos para trabajar con la IA</h2>
+<ul>
+<li><b>Un pedido a la vez.</b> Pide una cosa, revisa el resultado y recién ahí pide la siguiente.</li>
+<li><b>Revisa siempre lo que hizo.</b> A veces cambia algo que no le pediste: en nuestra prueba, agregó un punto que nadie le pidió.</li>
+<li><b>Nada de contraseñas ni datos personales.</b> No se los escribas ni los guardes en tu carpeta.</li>
+<li><b>Si te pide permiso para algo que no entiendes, no lo aceptes.</b> Para corregir tu libro no necesita usar otros programas, instalar cosas ni ver tu pantalla.</li>
+</ul>
+<div class="solo-codex">
+<p>Por ejemplo, si Codex te pregunta si puede usar el Bloc de notas, haz clic en <span class="boton-nombre">Deny</span> («no permitir»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del aviso de Codex que pide permiso para usar el Bloc de notas, con el botón Deny marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Allow ChatGPT to use Bloc de notas?</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:95%;margin:0"></div><div class="linea" style="width:70%;margin:0"></div></div>
+      <div class="app-botones"><span class="gris-txt" style="width:80px;height:26px" aria-hidden="true"></span><span class="boton-claro-dibujo marcado">Deny<span class="flecha">Haz clic aquí</span></span><span class="gris-txt" style="width:110px;height:26px" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+<p>Y si te pregunta <b>Let Codex approve requests?</b> («¿dejar que Codex apruebe solo?»), haz clic en <span class="boton-nombre">Cancel</span>: así siempre te pregunta a ti primero.</p>
+</div>
+</section>
+
+<!-- En vivo (Michael, 16/12/2026): algo sencillo, que suene a ayuda; se acuerda todo por Telegram (el mismo de datos.json). -->
+<aside class="en-vivo">
+<p class="en-vivo-titulo">¿Prefieres que te enseñe en vivo?</p>
+<p>Si quieres que lo hagamos juntos, escríbeme y nos ponemos de acuerdo.</p>
+<p class="en-vivo-nota">Es una sesión pagada, de 1 hora por videollamada. El precio y el día los vemos por Telegram.</p>
+<a href="https://t.me/michael77x">Escríbeme por Telegram</a>
+</aside>
+
+<!-- Cierre: el mismo de la guía de GitHub (versión «B», Michael 15/12/2026), con la primera frase de esta guía. -->
+<section class="cierre" id="gracias">
+<img class="cierre-logo" src="../img/logo-blanco.svg" alt="Logo de Michael Rodríguez" width="56" height="55" loading="lazy">
+<h2>Gracias por llegar hasta el final 🙌</h2>
+<p>Hoy le diste a la IA su primer trabajo en tu libro, y tú decidiste qué se quedó.</p>
+<p>Esta guía es gratis y la hice con mucho cariño. Si te sirvió, la mejor forma de agradecerme es visitar mi página y saludarme.</p>
+<a class="cierre-boton" href="https://michael7x.s.gy/links">Visita mi página →</a>
+<p class="cierre-nota">Ahí está mi Telegram para escribirme, mis redes, y mis libros, audiolibros y cursos.</p>
+</section>
+
+<script>
+(function () {
+  var b = document.body, botones = document.querySelectorAll(".elegir");
+  function elegir(app) {
+    b.setAttribute("data-app", app);
+    for (var i = 0; i < botones.length; i++)
+      botones[i].setAttribute("aria-pressed", botones[i].getAttribute("data-elige") === app ? "true" : "false");
+    try { localStorage.setItem("guia-ia", app); } catch (e) {}
+  }
+  for (var i = 0; i < botones.length; i++)
+    botones[i].addEventListener("click", function () { elegir(this.getAttribute("data-elige")); });
+  var guardada = null;
+  try { guardada = localStorage.getItem("guia-ia"); } catch (e) {}
+  var copiar = document.querySelectorAll(".copiar");
+  for (var j = 0; j < copiar.length; j++)
+    copiar[j].addEventListener("click", function () {
+      var boton = this, texto = boton.previousElementSibling.textContent;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(texto).then(function () {
+        boton.textContent = "¡Copiado!";
+        setTimeout(function () { boton.textContent = "Copiar"; }, 1500);
+      });
+    });
+  elegir(location.hash === "#codex" ? "codex" : location.hash === "#claude" ? "claude" : guardada || "claude");
+})();
+</script>

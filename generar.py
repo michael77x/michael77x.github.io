@@ -4,6 +4,7 @@ Cada idioma de datos.json produce su index.html (es en la raíz, los demás en /
 Un enlace vacío ("url": "") se muestra como «Muy pronto», sin enlace.
 """
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -66,7 +67,9 @@ def color(texto):
 def boton(b, pronto):
     if not b["url"]:
         return f'<span class="pronto">{escape(b["texto"])} · {escape(pronto)}</span>'
-    return f'<a class="btn" href="{escape(b["url"])}"{color(b["texto"])} rel="noopener">{escape(b["texto"])}</a>'
+    # "color" en datos.json (fondo, letra) gana sobre MARCAS: para un botón sin marca propia, como el de la guía de IA.
+    estilo = f' style="--c:{b["color"][0]};--t:{b["color"][1]}"' if b.get("color") else color(b["texto"])
+    return f'<a class="btn" href="{escape(b["url"])}"{estilo} rel="noopener">{escape(b["texto"])}</a>'
 
 
 def alto(imagen, ancho):
@@ -339,6 +342,81 @@ body.guia main{padding-top:12px}
 .cierre-boton{display:inline-block;margin:8px 0 10px;background:#6f42c1;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
 .cierre-boton:hover,.cierre-boton:focus-visible{filter:brightness(1.1);outline:2px solid #fff;outline-offset:2px}
 .cierre .cierre-nota{font-size:.82rem;color:#8b949e;margin:0}
+/* Guía de IA (/ia/): aviso «Antes, haz la guía de GitHub» y la elección Claude / Codex */
+.antes{margin-top:12px;background:#fff8c5;border:1px solid #d4a72c;border-radius:12px;padding:12px 16px;font-size:.9rem;color:#1f2328}
+.antes p{margin:0 0 6px}
+.antes a{font-weight:700;color:#6f42c1}
+.eleccion{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.elegir{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:#1f2328;background:#fff;border:2px solid #d0d7de;border-radius:12px;padding:14px;cursor:pointer}
+.elegir:hover{border-color:#8c959f}
+.elegir:focus-visible{outline:3px solid #0969da;outline-offset:2px}
+.elegir[data-elige="claude"][aria-pressed="true"]{border-color:#d97757;background:#fdf6f2;box-shadow:0 0 0 1px #d97757}
+.elegir[data-elige="codex"][aria-pressed="true"]{border-color:#0d0d0d;background:#f6f6f6;box-shadow:0 0 0 1px #0d0d0d}
+.elegir-nombre{font-weight:700;font-size:1.05rem}
+.elegir-nombre::before{content:"○ ";color:#8c959f}
+.elegir[aria-pressed="true"] .elegir-nombre::before{content:"● "}
+.elegir[data-elige="claude"][aria-pressed="true"] .elegir-nombre::before{color:#b5532f}
+.elegir[data-elige="codex"][aria-pressed="true"] .elegir-nombre::before{color:#0d0d0d}
+/* Cada app con su color (Michael, 16/12/2026): Claude, su naranja (#d97757; #b5532f donde lleva texto blanco,
+   para que se lea); Codex, el negro de OpenAI. Antes de elegir (o sin JavaScript), el morado de la guía de GitHub. */
+body[data-app="claude"] .paso{border-top-color:#d97757}
+body[data-app="claude"] .num{background:#b5532f}
+body[data-app="codex"] .paso{border-top-color:#0d0d0d}
+body[data-app="codex"] .num{background:#0d0d0d}
+.elegir-de{font-size:.8rem;color:#59636e}
+.elegir-plan{font-size:.85rem}
+.boton-centro{display:inline-block;padding:9px 18px;margin:0}
+.lateral{display:flex;min-height:180px}
+.lateral-col{width:46%;background:#f6f8fa;border-right:1px solid #d0d7de;padding:14px 12px 20px}
+.iconos{display:flex;gap:8px}
+.icono{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:32px;border-radius:8px;background:#d0d7de;opacity:.6}
+.icono.activo{background:#1f2328;color:#fff;opacity:1}
+.icono code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:.85rem;background:none;color:#fff;padding:0}
+.lateral-col .flecha{right:auto;left:0}
+.menu-nombre{display:inline-block;font-weight:700;font-size:.95rem;color:#1f2328;margin:0 0 8px 4px}
+.cuadro-texto{height:44px;background:#fff;border:1px solid #d0d7de;border-radius:10px;opacity:.6}
+.fila-app{display:flex;gap:8px;align-items:center;margin-top:10px}
+.chip{position:relative;display:inline-block;font-size:.8rem;font-weight:600;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px 10px;white-space:nowrap}
+.chip.apagado{width:60px;opacity:.4}
+.fila-app .flecha{right:auto;left:0}
+.fila-carpeta{font-size:.85rem;color:#1f2328;border:1px solid #d0d7de;padding:8px 10px;margin-top:-1px}
+.fila-carpeta.apagado{color:#8c959f}
+.ejemplos{display:grid;gap:8px;margin:10px 0}
+.ejemplo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px;font-size:.9rem;color:#1f2328}
+.copiar{flex:none;font:inherit;font-size:.75rem;font-weight:600;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{background:#eaeef2}
+.copiar:focus-visible{outline:3px solid #0969da;outline-offset:2px}
+.mas{color:#1a7f37;font-weight:700}
+.menos{color:#cf222e;font-weight:700}
+.chat{padding:14px 14px 48px}
+.burbuja{margin-left:auto;width:fit-content;max-width:80%;background:#1f2328;color:#fff;font-size:.8rem;padding:8px 12px;border-radius:12px}
+.tarjeta-cambio{position:relative;display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px;margin-top:16px}
+.tarjeta-cambio .suave{color:#8c959f}
+.tarjeta-cambio .flecha{right:auto;left:0}
+.chat-con-panel{display:flex;gap:12px;align-items:flex-start}
+.chat-col{flex:1;min-width:0}
+.panel-codex{position:relative;flex:none;font-size:.75rem;line-height:1.6;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px}
+.consejos{margin-top:20px;background:#fff8c5;border:1px solid #d4a72c;border-radius:12px;padding:16px 18px;color:#1f2328}
+.consejos h2{font-size:1.1rem;letter-spacing:0;text-transform:none;color:#1f2328;margin:0 0 8px}
+.consejos ul{margin:0;padding-left:20px}
+.consejos li{margin-bottom:6px}
+.consejos .ventana{background:#fff}
+.boton-claro-dibujo{position:relative;display:inline-block;background:#fff;color:#1f2328;border:1px solid #d0d7de;font-weight:600;font-size:.8rem;padding:6px 14px;border-radius:999px}
+.en-vivo{margin-top:20px;background:#fff;border:2px solid #26a5e4;border-radius:12px;padding:16px 18px;color:#1f2328;text-align:center}
+.en-vivo p{margin:0 0 10px}
+.en-vivo .en-vivo-titulo{font-weight:700;font-size:1.1rem}
+.en-vivo .en-vivo-nota{font-size:.82rem;color:#59636e}
+.en-vivo a{display:inline-block;background:#26a5e4;color:#fff;font-weight:700;padding:9px 22px;border-radius:999px;text-decoration:none}
+.en-vivo a:hover,.en-vivo a:focus-visible{filter:brightness(1.05);outline:2px solid #26a5e4;outline-offset:2px}
+.siguiente{margin-top:20px;background:#fff;border:2px solid #6f42c1;border-radius:12px;padding:16px 18px;color:#1f2328}
+.siguiente p{margin:0 0 8px}
+.siguiente .siguiente-titulo{font-weight:700;font-size:1.05rem}
+.siguiente a{display:inline-block;background:#6f42c1;color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none}
+.siguiente a:hover,.siguiente a:focus-visible{filter:brightness(1.1);outline:2px solid #6f42c1;outline-offset:2px}
+body[data-app="claude"] .cierre-boton{background:#b5532f}
+body[data-app="codex"] .cierre-boton{background:#fff;color:#0d1117}
+body[data-app="claude"] .solo-codex,body[data-app="codex"] .solo-claude{display:none}
+@media (max-width:420px){.eleccion{grid-template-columns:1fr}}
 .paso .pie{font-size:.78rem;text-align:center;margin:0}
 """
 
@@ -348,12 +426,21 @@ GUIAS = {
         "descripcion": "Guía para quien nunca programó: crea gratis tu cuenta y tu primer repositorio en GitHub, "
                        "guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.",
     },
+    "ia": {
+        "titulo": "Haz que la IA trabaje en tu libro en 6 pasos · Michael Rodríguez",
+        "descripcion": "El siguiente nivel de la guía de GitHub: con la app de Claude o con Codex, la IA lee y corrige "
+                       "los archivos de tu carpeta, y tú decides qué se queda. Para quien nunca programó.",
+    },
 }
 
 
 def guia(nombre, G):
     url = f"{SITIO}/{nombre}/"
     contenido = (RAIZ / "_guias" / f"{nombre}.html").read_text(encoding="utf-8")
+    # En las guías (Michael, 16/12/2026), los enlaces a otros sitios se abren en otra pestaña, para no perder la guía.
+    # Los que llevan al sitio de Michael (directo o por su Short.io) siguen en la misma pestaña.
+    contenido = re.sub(r'(<a\b[^>]*?\bhref="https?://(?!michael77x\.github\.io|michael7x\.s\.gy)[^"]+")',
+                       r'\1 target="_blank" rel="noopener"', contenido)
     return f"""<!doctype html>
 <html lang="es">
 <head>

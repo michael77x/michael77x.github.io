@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Haz que la IA trabaje en tu libro en 6 pasos · Michael Rodríguez</title>
+<meta name="description" content="El siguiente nivel de la guía de GitHub: con la app de Claude o con Codex, la IA lee y corrige los archivos de tu carpeta, y tú decides qué se queda. Para quien nunca programó.">
+<link rel="canonical" href="https://michael77x.github.io/ia/">
+<link rel="icon" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Michael Rodríguez">
+<meta property="og:locale" content="es_LA">
+<meta property="og:title" content="Haz que la IA trabaje en tu libro en 6 pasos · Michael Rodríguez">
+<meta property="og:description" content="El siguiente nivel de la guía de GitHub: con la app de Claude o con Codex, la IA lee y corrige los archivos de tu carpeta, y tú decides qué se queda. Para quien nunca programó.">
+<meta property="og:url" content="https://michael77x.github.io/ia/">
+<meta property="og:image" content="https://michael77x.github.io/img/michael.jpg">
+<meta property="og:image:alt" content="Michael Rodríguez">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--fondo:#f4f6fa;--tarjeta:#ffffff;--borde:#dde3ee;--texto:#14213d;--suave:#5b6780;--acento:#b8892b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:0 auto;padding:32px 16px 48px}
+header{text-align:center}
+.foto{width:128px;height:128px;border-radius:50%;border:3px solid var(--acento);object-fit:cover}
+h1{font-size:1.6rem;margin:12px 0 4px}
+.bio{margin:0}
+.marca{margin:6px 0 0;color:var(--acento);font-weight:600;font-size:.95rem}
+h2{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:36px 0 12px}
+.item{scroll-margin-top:16px;display:flex;gap:16px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:14px;padding:14px;margin-bottom:12px}
+.item img{width:96px;height:auto;border-radius:8px;flex:none;align-self:flex-start}
+.item>div{min-width:0}
+.item h3{margin:0 0 4px;font-size:1.05rem;line-height:1.3}
+.item p{margin:0 0 10px;color:var(--suave);font-size:.92rem}
+.botones{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-block;padding:8px 14px;border-radius:999px;background:var(--c,var(--acento));color:var(--t,#fff);text-decoration:none;font-weight:600;font-size:.9rem}
+.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:2px solid var(--texto);outline-offset:2px}
+.pronto{display:inline-block;padding:8px 14px;border-radius:999px;border:1px dashed var(--borde);color:var(--suave);font-size:.9rem}
+.redes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.redes .btn,.redes .pronto{text-align:center}
+.idiomas{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0 12px}
+.idioma{padding:3px 10px;border-radius:999px;border:1px solid var(--borde);font-size:.8rem;color:var(--texto);text-decoration:none;background:var(--tarjeta)}
+a.idioma:hover{border-color:var(--acento)}
+.idioma.actual{background:#14213d;border-color:#14213d;color:#fff;font-weight:600}
+.pronto-idioma{color:#9aa3b5;border-style:dashed;background:transparent}
+footer{text-align:center;color:var(--suave);font-size:.8rem;margin-top:24px}
+@media (max-width:420px){.item img{width:80px}}
+
+/* La guía usa los colores de GitHub (Primer), no la paleta del sitio (Michael, 15/12/2026). */
+body.guia{--fondo:#f6f8fa;--tarjeta:#ffffff;--borde:#d0d7de;--texto:#1f2328;--suave:#59636e;--acento:#0969da;background:#eaeef2}
+body.guia main{padding-top:12px}
+.guia-cabecera{background:#0d1117;color:#fff;border-radius:12px;padding:12px 16px}
+.guia-cabecera h1{font-size:1.1rem;line-height:1.3;margin:0 0 2px}
+.guia-cabecera p{margin:0;font-size:.85rem;color:#c9d1d9}
+.guia-cabecera .importante{margin-top:6px;font-weight:700;color:#ffdf5d}
+.paso{scroll-margin-top:16px;background:var(--tarjeta);border:1px solid var(--borde);border-top:5px solid #6f42c1;border-radius:12px;padding:18px;margin-top:20px;box-shadow:0 1px 3px rgba(31,35,40,.08)}
+.num{display:inline-block;background:#6f42c1;color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600}
+.paso h2{font-size:1.2rem;letter-spacing:0;text-transform:none;color:var(--texto);margin:8px 0 6px}
+.paso p{margin:0 0 12px;color:var(--suave)}
+.paso a{color:var(--texto)}
+.boton-nombre{font-weight:700;color:var(--texto);white-space:nowrap}
+.ventana{margin:16px 0 6px;border:2px solid #d0d7de;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 4px 12px rgba(31,35,40,.08)}
+.direccion{display:flex;align-items:center;gap:10px;background:#eef1f6;padding:8px 12px;font-size:.78rem;color:var(--suave)}
+.puntos{display:flex;gap:5px}.puntos i{width:9px;height:9px;border-radius:50%;background:#c9d1df}
+.url{flex:1;background:#fff;border-radius:999px;padding:2px 12px}
+.direccion b{color:var(--texto);font-weight:600}
+.barra{display:flex;align-items:center;gap:12px;padding:12px 14px 34px;border-bottom:1px solid #e6e9ef}
+.gh{font-weight:700;color:#8b93a3;font-size:.95rem}
+.opciones{flex:1;display:flex;gap:8px}.opciones i{width:42px;height:8px;background:#e3e7ee;border-radius:4px}
+.marcado{outline:3px solid var(--acento);outline-offset:4px;border-radius:6px;animation:latido 1.6s ease-in-out infinite}
+@keyframes latido{50%{outline-offset:7px}}
+@media (prefers-reduced-motion:reduce){.marcado{animation:none}}
+.flecha{position:absolute;right:-2px;top:calc(100% + 12px);font-size:.72rem;font-weight:700;color:var(--acento);white-space:nowrap}
+.flecha::before{content:"▲";display:block;text-align:right;margin-right:22px;line-height:1}
+.linea{height:14px;background:#cfd5df;border-radius:4px;margin:0 auto 8px}
+@media (max-width:420px){.opciones{display:none}}
+.registro{display:flex;min-height:220px}
+.lado{width:42%;background:#1f2328;opacity:.25;padding:40px 16px}
+.lado .linea{background:#fff;width:80%}.lado .corta{width:55%}
+.formulario{flex:1;padding:22px 18px 40px}
+.linea.titulo{width:45%;margin:0 0 16px;opacity:.5}
+.boton-claro{position:relative;display:block;border:1px solid #cfd5df;background:#f6f8fa;border-radius:6px;padding:8px;text-align:center;font-size:.85rem;font-weight:600;color:#1f2328;min-height:36px}
+.boton-claro .g{color:#4285f4;margin-right:4px}
+.formulario .flecha{right:6px}
+.gris{opacity:.35;display:grid;gap:8px;margin-top:40px}
+.gris .boton-claro{margin-top:0}
+.caja{height:30px;border:1px solid #cfd5df;border-radius:6px}
+.verde{height:32px;background:#1f883d;border-radius:6px}
+@media (max-width:420px){.lado{display:none}}
+.google{padding:14px 16px 40px}
+.google-titulo{font-size:.82rem;color:#5f6368;padding-bottom:10px;border-bottom:1px solid #e6e9ef}
+.google-cuerpo{display:flex;gap:16px;padding-top:18px}
+.lado-g{width:38%;opacity:.35;padding-top:20px}
+.lado-g .corta{width:55%;margin-left:0}.lado-g .linea{margin-left:0}
+.google-form{flex:1}
+.campo-g{position:relative;display:block;border:1px solid #747775;border-radius:4px;padding:10px;font-size:.8rem;color:#5f6368}
+.google-botones{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:46px}
+.gris-txt{width:60px;height:10px;background:#e3e7ee;border-radius:4px}
+.siguiente{position:relative;background:#0b57d0;color:#fff;font-weight:600;font-size:.85rem;padding:7px 16px;border-radius:999px}
+.siguiente.marcado{border-radius:999px}
+.campo-g .flecha,.siguiente .flecha{right:0}
+@media (max-width:420px){.lado-g{display:none}}
+.descarga{text-align:center;padding:28px 18px 46px}
+.gris-bloque{opacity:.35;margin-bottom:18px}
+.boton-verde{position:relative;display:inline-block;background:#1f883d;color:#fff;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:6px}
+.descarga .flecha{right:50%;transform:translateX(50%)}
+.descarga .flecha::before{text-align:center;margin:0}
+.etiqueta-campo{display:block;font-size:.75rem;font-weight:600;color:#1f2328;margin:14px 0 4px}
+.campo-usuario{position:relative;display:block;border:1px solid #1f883d;border-radius:6px;padding:6px 10px;font-size:.85rem;color:#1f2328}
+.boton-negro{position:relative;display:block;background:#1f2328;color:#fff;text-align:center;font-weight:700;font-size:.85rem;padding:8px;border-radius:6px;margin-top:10px}
+.titulo-app{background:#eef1f6;padding:8px 12px}
+.app-cuerpo{display:flex;min-height:190px}
+.app-texto{flex:1;padding:18px 16px 46px}
+.app-h{margin:0 0 10px!important;font-size:1.05rem;color:#1f2328!important}
+.app-botones{display:flex;align-items:center;gap:10px;margin-top:16px}
+.boton-azul{position:relative;background:#0969da;color:#fff;font-weight:600;font-size:.8rem;padding:6px 12px;border-radius:6px;white-space:nowrap}
+.app-botones .flecha{right:auto;left:0}.app-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.app-dibujo{width:34%;background:#2d3b45;opacity:.35}
+.autorizar{text-align:center;padding:20px 18px 46px}
+.autorizar .gris{max-width:260px;margin-left:auto;margin-right:auto}
+.autorizar-botones{display:flex;justify-content:center;gap:10px;margin-top:14px}
+@media (max-width:420px){.app-dibujo{display:none}}
+.app-enlace{margin:16px 0 0!important;font-size:.8rem;color:#59636e!important}
+.enlace-azul{position:relative;margin-left:8px;color:#0969da;font-weight:600;text-decoration:underline;padding:2px 4px}
+.app-enlace .flecha{right:auto;left:0}.app-enlace .flecha::before{text-align:left;margin:0 0 0 30px}
+.menu-app{display:flex;gap:4px;background:#eef1f6;padding:6px 8px;font-size:.8rem;color:#8b93a3}
+.menu-app span{padding:2px 8px;border-radius:4px}
+.menu-activo{background:#d0d7de;color:#1f2328;font-weight:600}
+.app-fondo{background:#e3e7ee;padding:14px 14px 18px}
+.desplegable{background:#fff;border:1px solid #d0d7de;border-radius:6px;max-width:240px;padding:8px 8px 14px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.opcion-menu{position:relative;display:block;background:#0969da;color:#fff;font-size:.85rem;font-weight:600;padding:6px 10px;border-radius:4px}
+.opcion-menu .flecha{right:auto;left:0}.opcion-menu .flecha::before{text-align:left;margin:0 0 0 22px}
+.dialogo{background:#fff;border:1px solid #d0d7de;border-radius:8px;max-width:340px;margin:0 auto;padding:16px 16px 44px;box-shadow:0 6px 16px rgba(31,35,40,.12)}
+.dialogo .gris{margin-bottom:12px}
+.dialogo-botones{display:flex;gap:10px;margin-top:16px}
+.dialogo-botones .flecha{right:auto;left:0}.dialogo-botones .flecha::before{text-align:left;margin:0 0 0 22px}
+.casilla{position:relative;display:inline-block;font-size:.85rem;color:#1f2328;padding:2px 6px}
+.casilla b{display:inline-block;width:16px;height:16px;line-height:16px;text-align:center;background:#0969da;color:#fff;border-radius:3px;font-size:.7rem;margin-right:4px}
+.casilla .flecha{right:auto;left:0}.casilla .flecha::before{text-align:left;margin:0 0 0 10px}
+.aviso{margin-top:16px;background:#fff8c5;border:1px solid #d4a72c;border-radius:8px;padding:10px 12px;font-size:.9rem;color:#1f2328}
+.dialogo.fila{display:flex;align-items:center;gap:12px;max-width:none;padding-bottom:40px}
+.boton-claro-app{position:relative;border:1px solid #8b93a3;background:#fff;color:#1f2328;font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:6px;white-space:nowrap}
+.carpeta{padding:12px 14px 44px;font-size:.85rem}
+.archivo{padding:4px 8px;color:#1f2328}
+.gris-archivo{opacity:.4}
+.archivos-marcados{position:relative;display:inline-block;min-width:60%;border-radius:6px}
+.archivos-marcados .flecha{right:0}
+.panel-cambios{width:62%;border-right:1px solid #e6e9ef;font-size:.85rem}
+.pestanas{display:flex;border-bottom:1px solid #e6e9ef}
+.pestanas span{flex:1;text-align:center;padding:6px;color:#8b93a3}
+.pestanas .pestana-activa{color:#1f2328;font-weight:600;border-bottom:2px solid #0969da}
+.lista-archivos{padding:6px 4px 30px;opacity:.8}
+.guardar{display:grid;gap:52px;padding:10px 10px 44px;border-top:1px solid #e6e9ef}
+.boton-azul.ancho{display:block;text-align:center}
+.guardar .flecha{right:0}
+.barra-app{display:flex;border-bottom:1px solid #e6e9ef;padding:4px 6px 0}
+.panel-derecho{flex:1;padding:16px;opacity:.35}
+.seccion-app{position:relative;flex:1;padding:8px 12px;font-size:.85rem;font-weight:600;color:#1f2328;border-right:1px solid #e6e9ef}
+.seccion-app small{display:block;font-weight:400;font-size:.7rem;color:#8b93a3}
+.gris-seccion{opacity:.4}
+.push{display:flex;align-items:center;gap:6px}
+.push.marcado{outline-offset:-3px;border-radius:6px}
+.push .flecha{right:8px}
+@media (max-width:420px){.ocultar-celular,.panel-derecho{display:none}.panel-cambios{width:100%;border-right:0}}
+.panel-lista{width:38%;border-right:1px solid #e6e9ef;font-size:.8rem}
+.archivo.sel,.cambio.sel{background:#ddf4ff}
+.diferencias{flex:1;padding:10px 12px 20px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem}
+.nombre-archivo{margin:0 0 8px!important;font-family:system-ui,sans-serif;color:#59636e!important}
+.linea-roja{background:#ffebe9;color:#82071e;padding:4px 8px;border-left:3px solid #cf222e}
+.linea-verde{background:#dafbe1;color:#116329;padding:4px 8px;border-left:3px solid #1a7f37}
+.imagenes{display:flex;justify-content:center;gap:24px;padding:16px}
+.imagen-cambio{text-align:center;font-size:.8rem;font-weight:600}
+.imagen-cambio small{display:block;font-weight:400;color:#59636e}
+.rojo{color:#cf222e}.verde-txt{color:#1a7f37}
+.foto-falsa{width:80px;height:110px;margin:6px auto;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.foto-falsa.antes{border:3px solid #cf222e;background:#f6f8fa}
+.foto-falsa.ahora{border:3px solid #1a7f37;background:#f6f8fa}
+.historial{width:62%}
+.cambios-guardados{position:relative;margin:6px 6px 40px;border-radius:6px}
+.cambios-guardados .flecha{right:0}
+.cambio{padding:6px 8px;font-weight:600;color:#1f2328;border-bottom:1px solid #eef1f6}
+.cambio small{display:block;font-weight:400;color:#59636e;font-size:.72rem}
+.marcado-texto{color:#0969da!important}
+@media (max-width:420px){.historial{width:100%;border-right:0}}
+.con-menu{position:relative;padding-bottom:150px}
+.menu-contextual{position:absolute;left:30%;top:58px;width:68%;min-width:190px;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:10px 8px 12px;box-shadow:0 8px 20px rgba(31,35,40,.18)}
+.contador{background:#d0d7de;color:#1f2328;border-radius:999px;padding:0 7px;font-size:.72rem}
+.cierre{margin-top:24px;background:#0d1117;color:#fff;border-radius:14px;padding:24px 20px;text-align:center}
+.cierre-logo{width:56px;height:auto}
+.cierre h2{font-size:1.3rem;letter-spacing:0;text-transform:none;color:#fff;margin:8px 0}
+.cierre p{margin:0 0 10px;color:#c9d1d9}
+.cierre-boton{display:inline-block;margin:8px 0 10px;background:#6f42c1;color:#fff;font-weight:700;padding:10px 26px;border-radius:999px;text-decoration:none}
+.cierre-boton:hover,.cierre-boton:focus-visible{filter:brightness(1.1);outline:2px solid #fff;outline-offset:2px}
+.cierre .cierre-nota{font-size:.82rem;color:#8b949e;margin:0}
+/* Guía de IA (/ia/): aviso «Antes, haz la guía de GitHub» y la elección Claude / Codex */
+.antes{margin-top:12px;background:#fff8c5;border:1px solid #d4a72c;border-radius:12px;padding:12px 16px;font-size:.9rem;color:#1f2328}
+.antes p{margin:0 0 6px}
+.antes a{font-weight:700;color:#6f42c1}
+.eleccion{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.elegir{display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:#1f2328;background:#fff;border:2px solid #d0d7de;border-radius:12px;padding:14px;cursor:pointer}
+.elegir:hover{border-color:#8c959f}
+.elegir:focus-visible{outline:3px solid #0969da;outline-offset:2px}
+.elegir[data-elige="claude"][aria-pressed="true"]{border-color:#d97757;background:#fdf6f2;box-shadow:0 0 0 1px #d97757}
+.elegir[data-elige="codex"][aria-pressed="true"]{border-color:#0d0d0d;background:#f6f6f6;box-shadow:0 0 0 1px #0d0d0d}
+.elegir-nombre{font-weight:700;font-size:1.05rem}
+.elegir-nombre::before{content:"○ ";color:#8c959f}
+.elegir[aria-pressed="true"] .elegir-nombre::before{content:"● "}
+.elegir[data-elige="claude"][aria-pressed="true"] .elegir-nombre::before{color:#b5532f}
+.elegir[data-elige="codex"][aria-pressed="true"] .elegir-nombre::before{color:#0d0d0d}
+/* Cada app con su color (Michael, 16/12/2026): Claude, su naranja (#d97757; #b5532f donde lleva texto blanco,
+   para que se lea); Codex, el negro de OpenAI. Antes de elegir (o sin JavaScript), el morado de la guía de GitHub. */
+body[data-app="claude"] .paso{border-top-color:#d97757}
+body[data-app="claude"] .num{background:#b5532f}
+body[data-app="codex"] .paso{border-top-color:#0d0d0d}
+body[data-app="codex"] .num{background:#0d0d0d}
+.elegir-de{font-size:.8rem;color:#59636e}
+.elegir-plan{font-size:.85rem}
+.boton-centro{display:inline-block;padding:9px 18px;margin:0}
+.lateral{display:flex;min-height:180px}
+.lateral-col{width:46%;background:#f6f8fa;border-right:1px solid #d0d7de;padding:14px 12px 20px}
+.iconos{display:flex;gap:8px}
+.icono{position:relative;display:inline-flex;align-items:center;justify-content:center;width:38px;height:32px;border-radius:8px;background:#d0d7de;opacity:.6}
+.icono.activo{background:#1f2328;color:#fff;opacity:1}
+.icono code{font-family:ui-monospace,Consolas,monospace;font-weight:700;font-size:.85rem;background:none;color:#fff;padding:0}
+.lateral-col .flecha{right:auto;left:0}
+.menu-nombre{display:inline-block;font-weight:700;font-size:.95rem;color:#1f2328;margin:0 0 8px 4px}
+.cuadro-texto{height:44px;background:#fff;border:1px solid #d0d7de;border-radius:10px;opacity:.6}
+.fila-app{display:flex;gap:8px;align-items:center;margin-top:10px}
+.chip{position:relative;display:inline-block;font-size:.8rem;font-weight:600;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px 10px;white-space:nowrap}
+.chip.apagado{width:60px;opacity:.4}
+.fila-app .flecha{right:auto;left:0}
+.fila-carpeta{font-size:.85rem;color:#1f2328;border:1px solid #d0d7de;padding:8px 10px;margin-top:-1px}
+.fila-carpeta.apagado{color:#8c959f}
+.ejemplos{display:grid;gap:8px;margin:10px 0}
+.ejemplo{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f6f8fa;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px;font-size:.9rem;color:#1f2328}
+.copiar{flex:none;font:inherit;font-size:.75rem;font-weight:600;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:6px;padding:4px 10px;cursor:pointer}
+.copiar:hover{background:#eaeef2}
+.copiar:focus-visible{outline:3px solid #0969da;outline-offset:2px}
+.mas{color:#1a7f37;font-weight:700}
+.menos{color:#cf222e;font-weight:700}
+.chat{padding:14px 14px 48px}
+.burbuja{margin-left:auto;width:fit-content;max-width:80%;background:#1f2328;color:#fff;font-size:.8rem;padding:8px 12px;border-radius:12px}
+.tarjeta-cambio{position:relative;display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px;margin-top:16px}
+.tarjeta-cambio .suave{color:#8c959f}
+.tarjeta-cambio .flecha{right:auto;left:0}
+.chat-con-panel{display:flex;gap:12px;align-items:flex-start}
+.chat-col{flex:1;min-width:0}
+.panel-codex{position:relative;flex:none;font-size:.75rem;line-height:1.6;color:#1f2328;background:#fff;border:1px solid #d0d7de;border-radius:8px;padding:8px 10px}
+.consejos{margin-top:20px;background:#fff8c5;border:1px solid #d4a72c;border-radius:12px;padding:16px 18px;color:#1f2328}
+.consejos h2{font-size:1.1rem;letter-spacing:0;text-transform:none;color:#1f2328;margin:0 0 8px}
+.consejos ul{margin:0;padding-left:20px}
+.consejos li{margin-bottom:6px}
+.consejos .ventana{background:#fff}
+.boton-claro-dibujo{position:relative;display:inline-block;background:#fff;color:#1f2328;border:1px solid #d0d7de;font-weight:600;font-size:.8rem;padding:6px 14px;border-radius:999px}
+.en-vivo{margin-top:20px;background:#fff;border:2px solid #26a5e4;border-radius:12px;padding:16px 18px;color:#1f2328;text-align:center}
+.en-vivo p{margin:0 0 10px}
+.en-vivo .en-vivo-titulo{font-weight:700;font-size:1.1rem}
+.en-vivo .en-vivo-nota{font-size:.82rem;color:#59636e}
+.en-vivo a{display:inline-block;background:#26a5e4;color:#fff;font-weight:700;padding:9px 22px;border-radius:999px;text-decoration:none}
+.en-vivo a:hover,.en-vivo a:focus-visible{filter:brightness(1.05);outline:2px solid #26a5e4;outline-offset:2px}
+.siguiente{margin-top:20px;background:#fff;border:2px solid #6f42c1;border-radius:12px;padding:16px 18px;color:#1f2328}
+.siguiente p{margin:0 0 8px}
+.siguiente .siguiente-titulo{font-weight:700;font-size:1.05rem}
+.siguiente a{display:inline-block;background:#6f42c1;color:#fff;font-weight:700;padding:8px 18px;border-radius:999px;text-decoration:none}
+.siguiente a:hover,.siguiente a:focus-visible{filter:brightness(1.1);outline:2px solid #6f42c1;outline-offset:2px}
+body[data-app="claude"] .cierre-boton{background:#b5532f}
+body[data-app="codex"] .cierre-boton{background:#fff;color:#0d1117}
+body[data-app="claude"] .solo-codex,body[data-app="codex"] .solo-claude{display:none}
+@media (max-width:420px){.eleccion{grid-template-columns:1fr}}
+.paso .pie{font-size:.78rem;text-align:center;margin:0}
+</style>
+</head>
+<body class="guia">
+<main>
+<!--
+  Contenido de la guía https://michael77x.github.io/ia/ (se edita a mano; generar.py le pone la cabecera, el estilo
+  y el pie, y la escribe en ia/index.html). Es el siguiente nivel de la guía de GitHub (/github/) y va enlazada desde
+  el reel 23. Mismas reglas que esa guía: todo en la computadora («haz clic»), pantallas dibujadas y no capturas,
+  botones en inglés tal como se ven y el texto en español dice qué significan.
+  Claude o Codex (Michael, 16/12/2026): los botones del paso 1 eligen la app; lo que es solo de una va en
+  class="solo-claude" o class="solo-codex". Sin JavaScript se ven las dos. #codex en la dirección elige Codex.
+  Datos comprobados el 16/12/2026:
+  - Claude: la pestaña Code necesita Pro, Max, Ultra, Team o Enterprise (code.claude.com/docs/en/desktop-quickstart);
+    en Windows, la primera vez pide Git para Windows (code.claude.com/docs/en/desktop).
+  - Codex: incluido en todos los planes de ChatGPT, también el gratis y Go, con límites según el plan
+    (help.openai.com/en/articles/11369540). En la app de ChatGPT es una vista aparte que se elige en el menú; no es
+    la pestaña «Work» (help.openai.com/en/articles/20001275).
+-->
+<header class="guia-cabecera">
+<h1>Haz que la IA trabaje en tu libro en solo 6 pasos</h1>
+<p>La IA lee y corrige los archivos de tu carpeta mi-libro. Tú decides qué se queda.</p>
+<p class="importante">💻 Importante: hazlo en tu computadora</p>
+</header>
+
+<aside class="antes">
+<p><b>Antes, haz la guía de GitHub.</b> Aquí usamos la carpeta <b>mi-libro</b> que creaste en ella.</p>
+<a href="../github/">Ir a la guía de GitHub →</a>
+</aside>
+
+<section class="paso" id="paso-1">
+<span class="num">Paso 1</span>
+<h2>Elige tu IA</h2>
+<p>Las dos hacen lo mismo: abren tu carpeta, leen tus archivos y los cambian solo si se lo pides. Elige una y la guía sigue con ella:</p>
+<div class="eleccion" role="group" aria-label="Elige tu IA">
+  <button type="button" class="elegir" data-elige="claude" aria-pressed="false">
+    <span class="elegir-nombre">Uso Claude</span>
+    <span class="elegir-de">De Anthropic, en la app de Claude</span>
+    <span class="elegir-plan">Necesitas el plan <b>Pro</b> o uno superior.</span>
+  </button>
+  <button type="button" class="elegir" data-elige="codex" aria-pressed="false">
+    <span class="elegir-nombre">Uso Codex</span>
+    <span class="elegir-de">De OpenAI, en la app de ChatGPT</span>
+    <span class="elegir-plan">Funciona incluso con la cuenta <b>gratis</b>, aunque te deja usarlo menos. Con <b>Plus</b> o superior, más.</span>
+  </button>
+</div>
+<p class="pie">Los planes y precios cambian seguido: revísalos en <a href="https://claude.com/pricing" target="_blank" rel="noopener">claude.com/pricing</a> o <a href="https://chatgpt.com/pricing" target="_blank" rel="noopener">chatgpt.com/pricing</a> antes de pagar.</p>
+</section>
+
+<section class="paso" id="paso-2">
+<span class="num">Paso 2</span>
+<h2>Descarga la app</h2>
+<div class="solo-claude">
+<p>Abre <a href="https://claude.com/download" target="_blank" rel="noopener">claude.com/download</a> y haz clic en <span class="boton-nombre">Download for Windows</span> («descargar para Windows»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página de descarga de Claude, con el botón Download for Windows marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>claude.com/download</b></span></div>
+  <div class="barra"><span class="gh">Download Claude</span><span class="opciones" aria-hidden="true"><i></i><i></i></span></div>
+  <div class="descarga">
+    <div class="gris-bloque" aria-hidden="true"><div class="linea" style="width:70%"></div></div>
+    <span class="boton-negro boton-centro marcado">Download for Windows<span class="flecha">Haz clic aquí</span></span>
+  </div>
+</div>
+<p>Abre el archivo que se descargó: la app de Claude se instala sola.</p>
+<p class="pie">En Mac, busca <b>macOS</b> en esa misma página y haz clic en <b>Download</b>.</p>
+</div>
+<div class="solo-codex">
+<p>Codex viene dentro de la app de ChatGPT. Abre <a href="https://chatgpt.com/download" target="_blank" rel="noopener">chatgpt.com/download</a> y haz clic en <span class="boton-nombre">Download for Windows</span> («descargar para Windows»).</p>
+<div class="ventana" role="img" aria-label="Dibujo de la página de descarga de ChatGPT, con el botón Download for Windows marcado">
+  <div class="direccion"><span class="puntos"><i></i><i></i><i></i></span><span class="url">🔒 <b>chatgpt.com/download</b></span></div>
+  <div class="barra"><span class="gh">ChatGPT</span><span class="opciones" aria-hidden="true"><i></i><i></i></span></div>
+  <div class="descarga">
+    <div class="gris-bloque" aria-hidden="true"><div class="linea" style="width:70%"></div></div>
+    <span class="boton-negro boton-centro marcado">Download for Windows<span class="flecha">Haz clic aquí</span></span>
+  </div>
+</div>
+<p>Abre el archivo que se descargó: Windows instala la app de ChatGPT desde la Microsoft Store. Cuando termine, ábrela desde el menú Inicio.</p>
+<p class="pie">En Mac, la misma página te ofrece la app para Mac.</p>
+</div>
+</section>
+
+<section class="paso" id="paso-3">
+<span class="num">Paso 3</span>
+<h2><span class="solo-claude">Entra y abre Code</span><span class="solo-codex">Entra y abre Codex</span></h2>
+<div class="solo-claude">
+<p>Abre la app de Claude e inicia sesión con tu cuenta, la misma de claude.ai.</p>
+<p>Arriba a la izquierda, haz clic en el ícono <span class="boton-nombre">&lt;/&gt;</span>: es <b>Code</b> («código»), donde Claude trabaja con tus carpetas.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la app de Claude, con el ícono de Code marcado arriba a la izquierda">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="lateral">
+    <div class="lateral-col">
+      <div class="iconos"><span class="icono" aria-hidden="true"></span><span class="icono activo marcado"><code>&lt;/&gt;</code><span class="flecha">Haz clic aquí</span></span></div>
+      <div class="gris" aria-hidden="true" style="margin-top:46px"><div class="linea" style="width:80%;margin:0"></div><div class="linea" style="width:60%;margin:0"></div><div class="linea" style="width:70%;margin:0"></div></div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%"></div><div class="linea" style="width:50%"></div></div>
+  </div>
+</div>
+<p class="pie">Si pones el mouse encima, el ícono dice «Code». Si te pide mejorar tu plan, es porque Code necesita el plan Pro o uno superior.</p>
+<div class="aviso">🔧 <b>¿Te sale «Git is required»?</b> Git es lo que guarda las versiones de tus archivos, y Claude necesita tenerlo en Windows. Abre <a href="https://git-scm.com/install/windows" target="_blank" rel="noopener">git-scm.com/install/windows</a>, haz clic en <b>Click here to download</b> y abre el archivo. Deja todo como está: <b>Next</b> en cada pantalla y al final <b>Install</b>. Después cierra Claude y vuelve a abrirlo.</div>
+</div>
+<div class="solo-codex">
+<p>Abre la app de ChatGPT e inicia sesión con tu cuenta de ChatGPT.</p>
+<p>Arriba a la izquierda, haz clic en <span class="boton-nombre">ChatGPT ▾</span> y elige <span class="boton-nombre">Codex</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú de la app de ChatGPT, con la opción Codex marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <span class="menu-nombre">ChatGPT ▾</span>
+    <div class="desplegable">
+      <div class="gris" aria-hidden="true" style="margin:0 0 10px"><div class="linea" style="width:60%;margin:0"></div></div>
+      <span class="opcion-menu marcado">Codex<span class="flecha">Haz clic aquí</span></span>
+      <div style="height:34px" aria-hidden="true"></div>
+    </div>
+  </div>
+</div>
+<p>Cuando arriba dice <b>Codex</b> y en el centro <b>What should we build?</b> («¿qué construimos?»), ya estás en Codex.</p>
+<p class="pie">No uses la pestaña <b>Work</b> de ChatGPT: para trabajar en tu carpeta, siempre Codex. Si te pide verificar tu número de teléfono, es normal.</p>
+</div>
+</section>
+
+<section class="paso" id="paso-4">
+<span class="num">Paso 4</span>
+<h2>Abre tu carpeta mi-libro</h2>
+<div class="solo-claude">
+<p>Debajo del cuadro de texto, haz clic en el botón de la carpeta 📁 y elige <span class="boton-nombre">Abrir una carpeta</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude con el menú de la carpeta abierto y la opción Abrir una carpeta marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="cuadro-texto" aria-hidden="true"></div>
+    <div class="fila-app"><span class="chip">📁 ▾</span><span class="chip apagado" aria-hidden="true">&nbsp;</span></div>
+    <div class="desplegable" style="margin-top:6px">
+      <div class="gris" aria-hidden="true" style="margin:0 0 10px"><div class="linea" style="width:55%;margin:0"></div></div>
+      <span class="opcion-menu marcado">Abrir una carpeta<span class="flecha">Haz clic aquí</span></span>
+      <div class="gris" aria-hidden="true" style="margin-top:46px"><div class="linea" style="width:70%;margin:0"></div><div class="linea" style="width:50%;margin:0"></div></div>
+    </div>
+  </div>
+</div>
+<p>Busca tu carpeta: está en <b>Documentos › GitHub › mi-libro</b>. Elígela.</p>
+<p>Al lado tiene que decir <span class="boton-nombre">Local</span>, es decir, en tu computadora. Si dice <b>Nube</b>, haz clic ahí y elige Local.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude con la carpeta mi-libro elegida y Local marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo" style="padding-bottom:46px">
+    <div class="cuadro-texto" aria-hidden="true"></div>
+    <div class="fila-app"><span class="chip">📁 mi-libro ▾</span><span class="chip marcado">💻 Local ▾<span class="flecha">Debe decir Local</span></span></div>
+  </div>
+</div>
+</div>
+<div class="solo-codex">
+<p>Debajo del cuadro de texto, haz clic en <span class="boton-nombre">Choose project</span> («elegir proyecto»).</p>
+<p>Se abre <b>Create project</b> («crear proyecto»). Haz clic en <span class="boton-nombre">Add folder</span> («agregar carpeta») y busca tu carpeta: está en <b>Documentos › GitHub › mi-libro</b>. Luego haz clic en <span class="boton-nombre">Create project</span>.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de la ventana Create project de Codex, con la carpeta mi-libro agregada y el botón Create project marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Create project</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:100%;height:26px;margin:0"></div></div>
+      <span class="etiqueta-campo">Source folders</span>
+      <div class="fila-carpeta">📁 mi-libro</div>
+      <div class="fila-carpeta apagado">＋ Add folder</div>
+      <div class="app-botones" style="justify-content:flex-end"><span class="boton-negro boton-centro marcado">Create project<span class="flecha">Haz clic aquí</span></span></div>
+    </div>
+  </div>
+</div>
+<p>Listo cuando arriba dice <b>What should we build in mi-libro?</b> («¿qué construimos en mi-libro?») y debajo del cuadro, <b>This computer · mi-libro</b>.</p>
+</div>
+<p class="pie">¿No encuentras la carpeta? En GitHub Desktop, haz clic en <b>Show in Explorer</b>: se abre mi-libro y arriba ves dónde está.</p>
+<p class="pie">Si la app te pregunta si confías en esa carpeta, acepta: es tuya.</p>
+</section>
+
+<section class="paso" id="paso-5">
+<span class="num">Paso 5</span>
+<h2>Haz tu primer pedido</h2>
+<p>Escríbele como se lo pedirías a una persona y presiona Enter. Copia uno de estos para empezar:</p>
+<div class="ejemplos">
+  <div class="ejemplo"><span>Revisa la ortografía de capitulo-1.txt y corrígela</span><button type="button" class="copiar">Copiar</button></div>
+  <div class="ejemplo"><span>Hazme un resumen de lo que llevo escrito</span><button type="button" class="copiar">Copiar</button></div>
+</div>
+<p class="pie">El segundo solo te responde: no cambia ningún archivo.</p>
+<div class="solo-claude">
+<p>Claude lee tu archivo, lo corrige y te cuenta qué hizo. Abajo ves qué archivo cambió: <span class="mas">+1</span> es lo que agregó y <span class="menos">−1</span> lo que quitó.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Claude después del pedido, con la tarjeta del archivo cambiado marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="chat">
+    <div class="burbuja">Revisa la ortografía de capitulo-1.txt y corrígela</div>
+    <div class="gris" aria-hidden="true" style="margin-top:14px"><div class="linea" style="width:90%;margin:0"></div><div class="linea" style="width:65%;margin:0"></div></div>
+    <div class="tarjeta-cambio marcado"><span>📄 capitulo-1.txt <span class="mas">+1</span> <span class="menos">−1</span></span><span class="suave">Deshacer</span><span class="flecha">Lo que cambió</span></div>
+  </div>
+</div>
+</div>
+<div class="solo-codex">
+<p>Codex lee tu archivo, lo corrige y te cuenta qué hizo. Arriba a la derecha, en <span class="boton-nombre">Changes</span> («cambios»), ves cuánto cambió: <span class="mas">+1</span> es lo que agregó y <span class="menos">−1</span> lo que quitó.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de Codex después del pedido, con el panel Changes marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="chat chat-con-panel">
+    <div class="chat-col">
+      <div class="burbuja">Revisa la ortografía de capitulo-1.txt y corrígela</div>
+      <div class="gris" aria-hidden="true" style="margin-top:14px"><div class="linea" style="width:90%;margin:0"></div><div class="linea" style="width:65%;margin:0"></div></div>
+    </div>
+    <div class="panel-codex marcado"><b>Changes</b><br>mi-libro <span class="mas">+1</span> <span class="menos">−1</span><span class="flecha">Lo que cambió</span></div>
+  </div>
+</div>
+</div>
+<p class="pie">Si te sugiere hacer «commit», no hace falta: en el paso 6 lo guardas tú con GitHub Desktop.</p>
+</section>
+
+<section class="paso" id="paso-6">
+<span class="num">Paso 6</span>
+<h2>Mira qué cambió y decide</h2>
+<p>Abre GitHub Desktop, en tu repositorio mi-libro. En <span class="boton-nombre">Changes</span> ves el archivo que cambió la IA: en rojo lo que quitó y en verde lo que puso.</p>
+<div class="ventana app" role="img" aria-label="Dibujo de GitHub Desktop: la línea con errores en rojo y la corregida en verde">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista ocultar-celular" aria-hidden="true">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="lista-archivos"><div class="archivo sel">capitulo-1.txt</div></div>
+    </div>
+    <div class="diferencias">
+      <p class="nombre-archivo">capitulo-1.txt</p>
+      <div class="linea-roja">− Esta es una nueba istoria.</div>
+      <div class="linea-verde">+ Esta es una nueva historia.</div>
+    </div>
+  </div>
+</div>
+<p>Léelo con calma y decide:</p>
+<p><b>✅ ¿Te gusta? Guárdalo.</b> Escribe en Summary qué cambió, por ejemplo <b>Corregí la ortografía</b>, haz clic en <span class="boton-nombre">Commit 1 file to main</span> y luego en <span class="boton-nombre">Push origin</span>, igual que en el <a href="../github/#paso-5">paso 5 de la guía de GitHub</a>.</p>
+<p><b>↩️ ¿No te gusta? Vuelve a como estaba.</b> Haz clic derecho sobre el archivo y elige <span class="boton-nombre">Discard changes…</span> («descartar los cambios»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del menú que sale con clic derecho sobre el archivo, con la opción Discard changes marcada">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-cuerpo">
+    <div class="panel-lista historial con-menu">
+      <div class="pestanas"><span class="pestana-activa">Changes</span><span>History</span></div>
+      <div class="cambio sel">capitulo-1.txt</div>
+      <div class="menu-contextual">
+        <span class="opcion-menu marcado">Discard changes…<span class="flecha">Haz clic aquí</span></span>
+        <div class="gris" aria-hidden="true" style="margin:44px 0 0"><div class="linea" style="width:65%;margin:0"></div><div class="linea" style="width:45%;margin:0"></div></div>
+      </div>
+    </div>
+    <div class="panel-derecho" aria-hidden="true"><div class="linea" style="width:70%;margin:0 0 8px"></div><div class="linea" style="width:50%;margin:0"></div></div>
+  </div>
+</div>
+<p>En la ventana <b>Confirm Discard Changes</b> («confirmar»), haz clic en <span class="boton-nombre">Discard Changes</span>. Tu archivo vuelve a como estaba antes del pedido.</p>
+<p class="pie">No te preocupes: GitHub Desktop manda lo descartado a la Papelera de reciclaje, por si te arrepientes.</p>
+<p class="pie solo-claude">Atajo: en la tarjeta del cambio, Claude tiene un botón <b>Deshacer</b> que hace lo mismo.</p>
+</section>
+
+<section class="consejos" id="consejos">
+<h2>💡 Consejos para trabajar con la IA</h2>
+<ul>
+<li><b>Un pedido a la vez.</b> Pide una cosa, revisa el resultado y recién ahí pide la siguiente.</li>
+<li><b>Revisa siempre lo que hizo.</b> A veces cambia algo que no le pediste: en nuestra prueba, agregó un punto que nadie le pidió.</li>
+<li><b>Nada de contraseñas ni datos personales.</b> No se los escribas ni los guardes en tu carpeta.</li>
+<li><b>Si te pide permiso para algo que no entiendes, no lo aceptes.</b> Para corregir tu libro no necesita usar otros programas, instalar cosas ni ver tu pantalla.</li>
+</ul>
+<div class="solo-codex">
+<p>Por ejemplo, si Codex te pregunta si puede usar el Bloc de notas, haz clic en <span class="boton-nombre">Deny</span> («no permitir»).</p>
+<div class="ventana app" role="img" aria-label="Dibujo del aviso de Codex que pide permiso para usar el Bloc de notas, con el botón Deny marcado">
+  <div class="titulo-app"><span class="puntos"><i></i><i></i><i></i></span></div>
+  <div class="app-fondo">
+    <div class="dialogo">
+      <p class="app-h">Allow ChatGPT to use Bloc de notas?</p>
+      <div class="gris" aria-hidden="true" style="margin-top:0"><div class="linea" style="width:95%;margin:0"></div><div class="linea" style="width:70%;margin:0"></div></div>
+      <div class="app-botones"><span class="gris-txt" style="width:80px;height:26px" aria-hidden="true"></span><span class="boton-claro-dibujo marcado">Deny<span class="flecha">Haz clic aquí</span></span><span class="gris-txt" style="width:110px;height:26px" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</div>
+<p>Y si te pregunta <b>Let Codex approve requests?</b> («¿dejar que Codex apruebe solo?»), haz clic en <span class="boton-nombre">Cancel</span>: así siempre te pregunta a ti primero.</p>
+</div>
+</section>
+
+<!-- En vivo (Michael, 16/12/2026): algo sencillo, que suene a ayuda; se acuerda todo por Telegram (el mismo de datos.json). -->
+<aside class="en-vivo">
+<p class="en-vivo-titulo">¿Prefieres que te enseñe en vivo?</p>
+<p>Si quieres que lo hagamos juntos, escríbeme y nos ponemos de acuerdo.</p>
+<p class="en-vivo-nota">Es una sesión pagada, de 1 hora por videollamada. El precio y el día los vemos por Telegram.</p>
+<a href="https://t.me/michael77x" target="_blank" rel="noopener">Escríbeme por Telegram</a>
+</aside>
+
+<!-- Cierre: el mismo de la guía de GitHub (versión «B», Michael 15/12/2026), con la primera frase de esta guía. -->
+<section class="cierre" id="gracias">
+<img class="cierre-logo" src="../img/logo-blanco.svg" alt="Logo de Michael Rodríguez" width="56" height="55" loading="lazy">
+<h2>Gracias por llegar hasta el final 🙌</h2>
+<p>Hoy le diste a la IA su primer trabajo en tu libro, y tú decidiste qué se quedó.</p>
+<p>Esta guía es gratis y la hice con mucho cariño. Si te sirvió, la mejor forma de agradecerme es visitar mi página y saludarme.</p>
+<a class="cierre-boton" href="https://michael7x.s.gy/links">Visita mi página →</a>
+<p class="cierre-nota">Ahí está mi Telegram para escribirme, mis redes, y mis libros, audiolibros y cursos.</p>
+</section>
+
+<script>
+(function () {
+  var b = document.body, botones = document.querySelectorAll(".elegir");
+  function elegir(app) {
+    b.setAttribute("data-app", app);
+    for (var i = 0; i < botones.length; i++)
+      botones[i].setAttribute("aria-pressed", botones[i].getAttribute("data-elige") === app ? "true" : "false");
+    try { localStorage.setItem("guia-ia", app); } catch (e) {}
+  }
+  for (var i = 0; i < botones.length; i++)
+    botones[i].addEventListener("click", function () { elegir(this.getAttribute("data-elige")); });
+  var guardada = null;
+  try { guardada = localStorage.getItem("guia-ia"); } catch (e) {}
+  var copiar = document.querySelectorAll(".copiar");
+  for (var j = 0; j < copiar.length; j++)
+    copiar[j].addEventListener("click", function () {
+      var boton = this, texto = boton.previousElementSibling.textContent;
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(texto).then(function () {
+        boton.textContent = "¡Copiado!";
+        setTimeout(function () { boton.textContent = "Copiar"; }, 1500);
+      });
+    });
+  elegir(location.hash === "#codex" ? "codex" : location.hash === "#claude" ? "claude" : guardada || "claude");
+})();
+</script>
+
+<footer>© Michael Rodríguez</footer>
+</main>
+</body>
+</html>

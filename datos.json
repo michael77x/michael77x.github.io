@@ -150,6 +150,23 @@
               "principal": true
             }
           ]
+        },
+        {
+          "titulo": "Haz que la IA trabaje en tu libro en solo 6 pasos",
+          "texto": "El siguiente nivel: con Claude o con Codex, la IA revisa tus archivos y tú decides qué se queda.",
+          "imagen": "img/guia-ia.jpg",
+          "ancla": "guia-ia",
+          "botones": [
+            {
+              "texto": "Ver la guía",
+              "url": "https://michael77x.github.io/ia/",
+              "principal": true,
+              "color": [
+                "#0d1117",
+                "#fff"
+              ]
+            }
+          ]
         }
       ]
     },
