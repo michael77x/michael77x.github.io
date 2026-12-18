@@ -436,16 +436,19 @@ GUIAS = {
         "titulo": "Crea tu primer repositorio gratis en 7 pasos · Michael Rodríguez",
         "descripcion": "Guía para quien nunca programó: crea gratis tu cuenta y tu primer repositorio en GitHub, "
                        "guarda tus archivos y recupera cualquier versión anterior. En 7 pasos, con dibujos.",
+        "imagen": "img/compartir-github.jpg",
     },
     "ia": {
         "titulo": "Haz que la IA trabaje contigo en 6 pasos · Michael Rodríguez",
         "descripcion": "El siguiente nivel de la guía de GitHub: con la app de Claude o con Codex, la IA lee y corrige "
                        "los archivos de tu carpeta, y tú decides qué se queda. Para quien nunca programó.",
+        "imagen": "img/compartir-ia.jpg",
     },
 }
 
 
 def guia(nombre, G):
+    # "imagen" (Michael, 17/12/2026): la vista previa al compartir la guía, 1200×630 en el color de la guía, no la foto.
     url = f"{SITIO}/{nombre}/"
     contenido = (RAIZ / "_guias" / f"{nombre}.html").read_text(encoding="utf-8")
     # En las guías (Michael, 16/12/2026), los enlaces a otros sitios se abren en otra pestaña, para no perder la guía.
@@ -468,9 +471,11 @@ def guia(nombre, G):
 <meta property="og:title" content="{escape(G["titulo"])}">
 <meta property="og:description" content="{escape(G["descripcion"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITIO}/{D["foto"]}">
-<meta property="og:image:alt" content="{escape(D["nombre"])}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{SITIO}/{G["imagen"]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{escape(G["titulo"])}">
+<meta name="twitter:card" content="summary_large_image">
 <style>{CSS}{CSS_GUIA}</style>
 </head>
 <body class="guia guia-{nombre}">

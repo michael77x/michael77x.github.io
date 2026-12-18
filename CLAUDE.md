@@ -96,6 +96,11 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
   el «mark-github» de Primer Octicons, en blanco, y «GitHub en 7 pasos» sobre el morado #6f42c1, 320×320) y el botón «Ver la guía» en el morado del ícono de GitHub Desktop, #6f42c1 (`"guía"` en `MARCAS`).
   Una guía nueva se suma como otra tarjeta en `guias`.
 
+- **Imagen para compartir de cada guía** (Michael, 17/12/2026: en Threads salía su foto recortada): 1200×630, en el
+  color de la guía, con el logo, «Guía gratis», el título y «Michael Rodríguez» abajo: `img/compartir-github.jpg` y
+  `img/compartir-ia.jpg` (`"imagen"` en `GUIAS`). La página principal sigue con la foto. Las redes guardan la vista
+  previa al publicar: lo ya publicado no cambia.
+
 ## Guía de IA (`/ia/`, para el reel 23; en armado desde el 16/12/2026)
 
 - El siguiente nivel de la guía de GitHub: Claude (pestaña Code) o Codex (en la app de ChatGPT) trabajando en la
