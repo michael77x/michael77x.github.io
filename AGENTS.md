@@ -1,33 +1,49 @@
 # Instrucciones del proyecto para Codex, Claude Code y OpenCode
 
 `AGENTS.md` es el archivo maestro. Codex y OpenCode lo leen directamente. Mantén `CLAUDE.md`
-como una sola línea de importación para Claude Code. Todas las reglas de trabajo que mencionan
-a Claude se aplican a los tres asistentes, incluidas las de memoria, commit y push.
+como una sola línea de importación para Claude Code (`@AGENTS.md`). Las mismas reglas de trabajo
+se aplican a todos los asistentes. Actualiza el contexto compartido únicamente en `AGENTS.md`.
 Las referencias históricas y las menciones de productos en las guías conservan su significado original.
 
 ## Continuidad entre asistentes
 
-- **Al comenzar**, lee este archivo y consulta `README.md`, `git status`, los cambios locales y los
-  commits recientes. Contrasta el estado registrado con los archivos relevantes. Respeta el trabajo
-  sin confirmar de Michael y de otros asistentes.
+- **Al comenzar o retomar cada tarea**, aunque el chat siga abierto, vuelve a leer este archivo
+  desde el disco y consulta `README.md`, `git status --short --branch`, `git diff`, `git diff --cached`
+  y `git log -5 --oneline`. Revisa también los archivos nuevos pertinentes. Contrasta el estado
+  registrado con los archivos relevantes. Respeta el trabajo sin confirmar de Michael y de otros asistentes.
 - **Durante el trabajo y antes de terminar o cambiar de asistente**, actualiza aquí el contexto
-  cuando haya novedades. Registra con fecha las decisiones de Michael, su motivo y las reglas nuevas
-  en la sección correspondiente. Conserva el historial y señala qué decisión reemplaza a cuál.
+  en cuanto haya novedades, sin esperar que Michael lo pida. Registra con fecha las decisiones
+  de Michael, su motivo y las reglas nuevas en la sección correspondiente. Conserva el historial
+  y señala qué decisión reemplaza a cuál.
 - **Para retomar**, actualiza «Estado actual» con lo realizado, archivos afectados, comprobaciones
   y resultados, bloqueos, aprobaciones pendientes y el siguiente paso, según corresponda. Marca los
   pendientes resueltos con fecha y solo cuando estén comprobados. Distingue lo local de lo publicado.
+- **Antes de guardar**, relee las secciones que vas a cambiar e integra las novedades de otros
+  asistentes sin sobrescribirlas. Si no cambió nada relevante, evita entradas repetidas.
+  **Antes de responder**, verifica en disco que el estado y los pendientes reflejen el trabajo
+  y revisa el diff. Si la sesión anterior se interrumpió, reconstruye lo verificable a partir
+  de los archivos y Git. Identifica cualquier decisión que aún necesite confirmación.
 - Guarda en el repositorio lo necesario para continuar sin el chat ni la memoria privada de una app.
   Para otros repositorios, deja solo la referencia al archivo y la sección. Omite secretos y borradores.
-  Si Michael pide solo lectura, entrega en el chat la actualización pendiente para la próxima sesión.
+  Si Michael pide solo lectura o no puedes guardar, entrega en el chat la actualización pendiente
+  para la próxima sesión y explica el motivo.
 
 ## Estado actual
 
+- **21/12/2026 · Auditoría local**. Se unificaron en `AGENTS.md` las reglas de Git y memoria y se
+  añadió la verificación del contexto al retomar y cerrar tareas. Se verificaron la línea de
+  importación en `CLAUDE.md` y el historial frente a `d367a31`. La compatibilidad se revisó
+  con la documentación de los tres asistentes, sin probar el cambio de sesión entre aplicaciones.
+  La próxima sesión debe revisar los cambios locales y los pendientes del 07/12/2026.
 - **21/12/2026**. Se migraron las instrucciones de Claude Code a `AGENTS.md` y se dejó la importación
   en `CLAUDE.md`. Solo cambió la documentación. Los pendientes del 07/12/2026 siguen sin confirmar.
 - El sitio tiene ocho idiomas y dos guías en español. Para cambiar contenido, edita `datos.json`
   o las fuentes de `_guias/`. Para cambiar plantillas y estilos, revisa `generar.py`. Cuando corresponda,
   ejecuta `python generar.py` con Pillow y revisa los cambios generados. Los archivos `index.html`,
   `sitemap.xml` y `robots.txt` se generan automáticamente.
+- En `datos.json` están los textos y las tarjetas por idioma. Las guías en español se editan en
+  `_guias/github.html` y `_guias/ia.html`. Esta última incluye JavaScript para elegir la aplicación
+  y copiar instrucciones. La descripción «Sin JavaScript» del README corresponde a la página de enlaces.
 
 ## Contexto del proyecto
 
@@ -40,14 +56,14 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 ## Reglas de Michael
 
 - Español latino (Ecuador): «ustedes», «video», «computadora»; nada peninsular.
-- Michael commitea y hace push con **GitHub Desktop**. Claude no hace commit ni push; le da el comentario del commit
-  en **una sola línea**, sin `Co-Authored-By`.
+- Solo Michael hace commit y push con **GitHub Desktop**. Ningún asistente hace commit ni push.
+  El asistente le da el comentario del commit en **una sola línea**, sin `Co-Authored-By`.
 - Las pruebas y los borradores van en la carpeta temporal (scratchpad), no en el repositorio.
 - No cambiar textos que Michael ya aprobó sin mostrarle el cambio y esperar su sí.
 - Comprobar los datos antes de usarlos (cifras, citas, enlaces) y decirle el resultado.
 - Las claves y tokens nunca van en el chat ni en el repositorio.
 - **No copiar lo que vive en el otro repo** (07/12/2026): lo de `habilidades_blandas` (el curso) y lo de `contenido`
-  (los reels, las redes, Short.io) no se copia aquí ni en la memoria de Claude. Se escribe la regla y el archivo donde
+  (los reels, las redes, Short.io) no se copia aquí ni en la memoria de ningún asistente. Se escribe la regla y el archivo donde
   se lee (p. ej. «los enlaces cortos: `../contenido/REDES.md`, sección «Short.io»»).
 
 ## Decisiones de la página (hasta el 06/12/2026)
