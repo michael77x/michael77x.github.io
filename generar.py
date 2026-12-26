@@ -7,6 +7,7 @@ import json
 import re
 from html import escape
 from pathlib import Path
+from xml.etree import ElementTree
 
 from PIL import Image
 
@@ -45,6 +46,10 @@ footer{text-align:center;color:var(--suave);font-size:.8rem;margin-top:24px}
 @media (max-width:420px){.item img{width:80px}}
 """
 
+# Incluir el contorno en el HTML evita que la animación se adelante a la descarga del logo.
+LOGO = ElementTree.parse(RAIZ / "img/logo-blanco.svg").getroot()
+CONTORNO = LOGO.find("{http://www.w3.org/2000/svg}path").attrib["d"]
+
 CSS_FIRMA = """
 .perfil{position:relative;width:128px;height:128px;margin:auto}
 .foto{display:block}
@@ -52,14 +57,16 @@ CSS_FIRMA = """
 .sello{position:absolute;right:-3px;bottom:0;width:44px;height:44px;border:3px solid var(--fondo);border-radius:50%}
 .firma{display:none}
 @media (prefers-reduced-motion:no-preference){
-  .firma{display:block;position:absolute;inset:0;background:var(--texto);pointer-events:none;animation:revelar 2s ease both}
-  .firma path{stroke-dasharray:1;animation:dibujar 1.25s ease-in-out both}
-  .firma rect{animation:cruce 1.25s step-end both}
-  .sello{animation:aparecer .45s 1.55s ease-out both}
+  .perfil{--pausa:.5s;--dibujo:1.8s;--foto:calc(var(--pausa) + var(--dibujo) + .7s)}
+  .perfil:not(:has(.sello)) :is(.firma,.firma mask path,.firma rect){animation-play-state:paused}
+  .firma{display:block;position:absolute;inset:0;background:var(--texto);pointer-events:none;animation:revelar .6s var(--foto) ease both}
+  .firma mask path{stroke-dasharray:1;animation:dibujar var(--dibujo) var(--pausa) ease-in-out both}
+  .firma rect{animation:cruce var(--dibujo) var(--pausa) step-end both}
+  .sello{animation:aparecer .45s calc(var(--foto) + .15s) ease-out both}
 }
-@keyframes dibujar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes dibujar{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0}}
 @keyframes cruce{0%{opacity:1}69%,100%{opacity:0}}
-@keyframes revelar{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes revelar{from{opacity:1}to{opacity:0}}
 @keyframes aparecer{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
 """
 
@@ -198,6 +205,7 @@ def pagina(cod, L):
 <div class="perfil">
 <img class="foto" src="{prefijo}{D["foto"]}" alt="{escape(D["nombre"])}" width="128" height="128">
 <svg class="firma" aria-hidden="true" viewBox="-24 -18 260 260">
+  <defs><path id="logo" d="{CONTORNO}" fill="white"/></defs>
   <mask id="trazo" maskUnits="userSpaceOnUse" x="20" y="28" width="172" height="168" style="mask-type:luminance">
     <path pathLength="1" fill="none" stroke="white" stroke-width="16" stroke-linecap="round"
       d="M36 176 C64 182 94 171 100 154 S110 102 112 84 C116 29 53 34 48 66 S94 84 132 85 Q178 86 176 46"/>
@@ -207,7 +215,7 @@ def pagina(cod, L):
       <rect x="117.5" y="77" width="11" height="18"/>
     </g>
   </mask>
-  <image href="{prefijo}img/logo-blanco.svg" x="20" y="28" width="172" height="168" mask="url(#trazo)"/>
+  <use href="#logo" mask="url(#trazo)"/>
 </svg>
 <img class="sello" src="{prefijo}{D["logo"]}" alt="" width="44" height="44">
 </div>

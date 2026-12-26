@@ -30,6 +30,12 @@ Las referencias históricas y las menciones de productos en las guías conservan
 
 ## Estado actual
 
+- **25/12/2026 · Ritmo de la firma**. Michael aprobó reemplazar los 2 s de `e877fbd` por
+  3,6 s para apreciar el trazo al abrir la página. El círculo espera 0,5 s, la «g» se dibuja
+  en 1,8 s, permanece completa 0,7 s y da paso a la foto en 0,6 s. `generar.py` incorpora el
+  contorno de `img/logo-blanco.svg` en los ocho HTML y espera a que se complete el marcado de
+  la cabecera antes de animar. Sin JavaScript. En Edge se verificaron los tiempos, la pausa
+  con entrega lenta del HTML y el modo de movimiento reducido. Pendiente de publicación.
 - **25/12/2026 · Cabecera, opción 1**. Michael eligió presentar la «g» como en el cierre del reel 24
   y dejar visibles su rostro y su marca. En los ocho idiomas, `generar.py` dibuja `img/logo-blanco.svg`
   sobre azul marino y da paso a la foto del primer reel con el logo abajo a la derecha.
