@@ -38,7 +38,7 @@ Los botones no siguen la paleta: cada uno lleva el color de su marca (`MARCAS` e
 |---|---|
 | `datos.json` | Todo el contenido: redes, la lista de los 8 idiomas y, por idioma, sus textos, cursos, libros y podcasts |
 | `generar.py` | Genera las páginas desde `datos.json` (no se editan a mano) |
-| `img/` | Foto de Michael (del reel 13), portada del curso (el iceberg) y portadas de *El Despertar* en los 8 idiomas (320×480); `logo-blanco.svg`, la «g» de `habilidades_blandas/marca/logo/logo-oscuro.svg` en blanco (cierre de la guía de GitHub) |
+| `img/` | Foto de Michael del primer reel (`michael-reel-01.jpg`), logo para compartir (`logo-michael.png`), foto anterior del reel 13 (`michael.jpg`), portada del curso (el iceberg) y portadas de *El Despertar* en los 8 idiomas (320×480). `logo-blanco.svg` es la «g» de `habilidades_blandas/marca/logo/logo-oscuro.svg` en blanco (cierre de la guía de GitHub) |
 | `_guias/github.html` | Contenido de la guía https://michael77x.github.io/github/ (se edita a mano; `generar.py` la arma en `github/index.html`). La carpeta con «_» no la publica GitHub Pages |
 | `favicon.png` | El ícono de la marca (la «g» de `habilidades_blandas/marca/logo/icono-perfil.png`) en la paleta de la página: blanco (#f4f6fa) sobre azul marino (#14213d), 64×64 |
 | `apple-touch-icon.png` | El mismo ícono, cuadrado de 180×180, para cuando guardan la página en el iPhone |

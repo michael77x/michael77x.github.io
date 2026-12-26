@@ -30,6 +30,18 @@ Las referencias históricas y las menciones de productos en las guías conservan
 
 ## Estado actual
 
+- **25/12/2026 · Cabecera, opción 1**. Michael eligió presentar la «g» como en el cierre del reel 24
+  y dejar visibles su rostro y su marca. En los ocho idiomas, `generar.py` dibuja `img/logo-blanco.svg`
+  sobre azul marino y da paso a la foto del primer reel con el logo abajo a la derecha.
+  Dura 2 segundos por carga, sin sonido, repetición ni JavaScript. Con movimiento reducido se ve
+  directamente el resultado final. Verificado en Edge con anchos de celular y computadora.
+  Cambios locales pendientes de publicación. Las guías mantienen sus propias cabeceras.
+- **25/12/2026 · Foto y vista previa**. Michael eligió la sonrisa del primer reel para la página
+  y pidió mostrar su logo al compartir el enlace. En `datos.json`, `foto` apunta al fotograma inicial
+  (`img/michael-reel-01.jpg`, 400×400) y `logo` a la «g» blanca sobre azul marino
+  (`img/logo-michael.png`, 1024×1024). `generar.py` usa el logo en Open Graph, X y la imagen de
+  Person en JSON-LD. Se regeneraron y verificaron localmente los ocho idiomas. Las dos guías
+  conservan sus portadas. Tras publicar, comprobar la vista previa de `michael7x.s.gy/links` en X.
 - **21/12/2026 · Auditoría local**. Se unificaron en `AGENTS.md` las reglas de Git y memoria y se
   añadió la verificación del contexto al retomar y cerrar tareas. Se verificaron la línea de
   importación en `CLAUDE.md` y el historial frente a `d367a31`. La compatibilidad se revisó
@@ -145,7 +157,7 @@ plan de los enlaces que llevan a esta página. Lo que se decida aquí se anota e
 
 - **Imagen para compartir de cada guía** (Michael, 17/12/2026: en Threads salía su foto recortada): 1200×630, en el
   color de la guía, con el logo, «Guía gratis», el título y «Michael Rodríguez» abajo: `img/compartir-github.jpg` y
-  `img/compartir-ia.jpg` (`"imagen"` en `GUIAS`). La página principal sigue con la foto. Las redes guardan la vista
+  `img/compartir-ia.jpg` (`"imagen"` en `GUIAS`). La página principal usó la foto hasta el cambio al logo del 25/12/2026. Las redes guardan la vista
   previa al publicar: lo ya publicado no cambia.
 
 ## Guía de IA (`/ia/`, para el reel 23; en armado desde el 16/12/2026)
@@ -203,8 +215,8 @@ sin audiolibro ni curso dicen solo «Creador digital: libros» en su idioma.
 - [ ] **Google Search Console** (Michael): registrar https://michael77x.github.io y enviar `sitemap.xml`.
 - [ ] **Probar las anclas en el celular** (Michael): `michael7x.s.gy/links#despertar`, desde el navegador interno de
   Instagram o TikTok.
-- [ ] **Imagen grande para compartir** (1200×630, `og:image`): foto, nombre y bio en la paleta del sitio, para que la
-  vista previa de WhatsApp, Facebook o LinkedIn salga grande. Opcional.
+- **Propuesta reemplazada el 25/12/2026**. La idea opcional de compartir una imagen de 1200×630
+  con foto, nombre y bio para WhatsApp, Facebook o LinkedIn se descartó al elegir el logo cuadrado.
 - [ ] **Revisión de las traducciones** por alguien nativo (pt, fr, de, it, ja, nl): las hizo Claude. Solo si se da.
 - **Textos:** nunca «mis libros» ni «mi libro»; el nombre siempre «Michael Rodríguez», con tilde (Michael, 13/12/2026).
 - Más adelante: *Angustia* (con `"ancla": "angustia"`) y los audiolibros o cursos que salgan en otros idiomas.

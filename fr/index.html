@@ -30,10 +30,15 @@
 <meta property="og:title" content="Michael Rodríguez · Créateur numérique : livres">
 <meta property="og:description" content="Créateur numérique : livres. L&#x27;Éveil : Mourir n&#x27;était que le début (Saga L&#x27;Éveil · Tome 1).">
 <meta property="og:url" content="https://michael77x.github.io/fr/">
-<meta property="og:image" content="https://michael77x.github.io/img/michael.jpg">
+<meta property="og:image" content="https://michael77x.github.io/img/logo-michael.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="Michael Rodríguez">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://michael77x.github.io/#michael", "name": "Michael Rodríguez", "url": "https://michael77x.github.io/fr/", "image": "https://michael77x.github.io/img/michael.jpg", "description": "Créateur numérique : livres", "sameAs": ["https://www.youtube.com/@michael.rodriguez.7x", "https://www.tiktok.com/@michael.rodriguez.7x", "https://www.instagram.com/michael.rodriguez.7x/", "https://www.facebook.com/michael7x", "https://www.linkedin.com/in/michael7x/", "https://x.com/michael7x", "https://www.threads.com/@michael.rodriguez.7x", "https://t.me/michael77x"], "workExample": [{"@type": "Book", "name": "L'Éveil", "description": "Mourir n'était que le début.", "inLanguage": "fr", "image": "https://michael77x.github.io/img/l-eveil.jpg", "url": "https://www.amazon.fr/dp/B0GY6893DR"}]}]}</script>
+<meta name="twitter:image" content="https://michael77x.github.io/img/logo-michael.png">
+<meta name="twitter:image:alt" content="Michael Rodríguez">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://michael77x.github.io/#michael", "name": "Michael Rodríguez", "url": "https://michael77x.github.io/fr/", "image": "https://michael77x.github.io/img/logo-michael.png", "description": "Créateur numérique : livres", "sameAs": ["https://www.youtube.com/@michael.rodriguez.7x", "https://www.tiktok.com/@michael.rodriguez.7x", "https://www.instagram.com/michael.rodriguez.7x/", "https://www.facebook.com/michael7x", "https://www.linkedin.com/in/michael7x/", "https://x.com/michael7x", "https://www.threads.com/@michael.rodriguez.7x", "https://t.me/michael77x"], "workExample": [{"@type": "Book", "name": "L'Éveil", "description": "Mourir n'était que le début.", "inLanguage": "fr", "image": "https://michael77x.github.io/img/l-eveil.jpg", "url": "https://www.amazon.fr/dp/B0GY6893DR"}]}]}</script>
 <style>
 :root{--fondo:#f4f6fa;--tarjeta:#ffffff;--borde:#dde3ee;--texto:#14213d;--suave:#5b6780;--acento:#b8892b}
 *{box-sizing:border-box}
@@ -63,12 +68,43 @@ a.idioma:hover{border-color:var(--acento)}
 .pronto-idioma{color:#9aa3b5;border-style:dashed;background:transparent}
 footer{text-align:center;color:var(--suave);font-size:.8rem;margin-top:24px}
 @media (max-width:420px){.item img{width:80px}}
+
+.perfil{position:relative;width:128px;height:128px;margin:auto}
+.foto{display:block}
+.firma{width:100%;height:100%;border-radius:50%;border:3px solid var(--acento)}
+.sello{position:absolute;right:-3px;bottom:0;width:44px;height:44px;border:3px solid var(--fondo);border-radius:50%}
+.firma{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .firma{display:block;position:absolute;inset:0;background:var(--texto);pointer-events:none;animation:revelar 2s ease both}
+  .firma path{stroke-dasharray:1;animation:dibujar 1.25s ease-in-out both}
+  .firma rect{animation:cruce 1.25s step-end both}
+  .sello{animation:aparecer .45s 1.55s ease-out both}
+}
+@keyframes dibujar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cruce{0%{opacity:1}69%,100%{opacity:0}}
+@keyframes revelar{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes aparecer{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<img class="foto" src="../img/michael.jpg" alt="Michael Rodríguez" width="128" height="128">
+<div class="perfil">
+<img class="foto" src="../img/michael-reel-01.jpg" alt="Michael Rodríguez" width="128" height="128">
+<svg class="firma" aria-hidden="true" viewBox="-24 -18 260 260">
+  <mask id="trazo" maskUnits="userSpaceOnUse" x="20" y="28" width="172" height="168" style="mask-type:luminance">
+    <path pathLength="1" fill="none" stroke="white" stroke-width="16" stroke-linecap="round"
+      d="M36 176 C64 182 94 171 100 154 S110 102 112 84 C116 29 53 34 48 66 S94 84 132 85 Q178 86 176 46"/>
+    <!-- Oculta los lados del cruce hasta que llegue el trazo horizontal. -->
+    <g fill="black" transform="rotate(5 112 86)">
+      <rect x="95" y="77" width="11.5" height="18"/>
+      <rect x="117.5" y="77" width="11" height="18"/>
+    </g>
+  </mask>
+  <image href="../img/logo-blanco.svg" x="20" y="28" width="172" height="168" mask="url(#trazo)"/>
+</svg>
+<img class="sello" src="../img/logo-michael.png" alt="" width="44" height="44">
+</div>
 <h1>Michael Rodríguez</h1>
 <nav class="idiomas" aria-label="Langues"><a class="idioma" href="../" hreflang="es" lang="es">Español</a><a class="idioma" href="../en/" hreflang="en" lang="en">English</a><a class="idioma" href="../pt/" hreflang="pt" lang="pt">Português</a><span class="idioma actual" lang="fr" aria-current="page">Français</span><a class="idioma" href="../de/" hreflang="de" lang="de">Deutsch</a><a class="idioma" href="../it/" hreflang="it" lang="it">Italiano</a><a class="idioma" href="../ja/" hreflang="ja" lang="ja">日本語</a><a class="idioma" href="../nl/" hreflang="nl" lang="nl">Nederlands</a></nav>
 <p class="bio">Créateur numérique : livres</p>

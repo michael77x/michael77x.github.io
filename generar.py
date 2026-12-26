@@ -45,6 +45,24 @@ footer{text-align:center;color:var(--suave);font-size:.8rem;margin-top:24px}
 @media (max-width:420px){.item img{width:80px}}
 """
 
+CSS_FIRMA = """
+.perfil{position:relative;width:128px;height:128px;margin:auto}
+.foto{display:block}
+.firma{width:100%;height:100%;border-radius:50%;border:3px solid var(--acento)}
+.sello{position:absolute;right:-3px;bottom:0;width:44px;height:44px;border:3px solid var(--fondo);border-radius:50%}
+.firma{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .firma{display:block;position:absolute;inset:0;background:var(--texto);pointer-events:none;animation:revelar 2s ease both}
+  .firma path{stroke-dasharray:1;animation:dibujar 1.25s ease-in-out both}
+  .firma rect{animation:cruce 1.25s step-end both}
+  .sello{animation:aparecer .45s 1.55s ease-out both}
+}
+@keyframes dibujar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cruce{0%{opacity:1}69%,100%{opacity:0}}
+@keyframes revelar{0%,70%{opacity:1}100%{opacity:0}}
+@keyframes aparecer{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+"""
+
 # Color de cada marca (fondo del botón, letra). Se elige por la palabra que aparece en el texto del botón.
 MARCAS = {
     "hotmart": ("#f04e23", "#fff"), "udemy": ("#a435f0", "#fff"), "amazon": ("#ff9900", "#111"),
@@ -114,7 +132,7 @@ def pagina(cod, L):
         return next((b["url"] for b in it["botones"] if b["url"]), url)
     persona = {
         "@type": "Person", "@id": SITIO + "/#michael", "name": D["nombre"], "url": url,
-        "image": SITIO + "/" + D["foto"], "description": L["bio"],
+        "image": SITIO + "/" + D["logo"], "description": L["bio"],
         "sameAs": [r["url"] for r in D["redes"] if r["url"]],
         "workExample": [
             {"@type": "Book", "name": it["titulo"], "description": it["texto"], "inLanguage": cod,
@@ -163,16 +181,36 @@ def pagina(cod, L):
 <meta property="og:title" content="{escape(L["titulo"])}">
 <meta property="og:description" content="{escape(L["descripcion"])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITIO}/{D["foto"]}">
+<meta property="og:image" content="{SITIO}/{D["logo"]}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
 <meta property="og:image:alt" content="{escape(D["nombre"])}">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="{SITIO}/{D["logo"]}">
+<meta name="twitter:image:alt" content="{escape(D["nombre"])}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style>
+<style>{CSS}{CSS_FIRMA}</style>
 </head>
 <body>
 <main>
 <header>
+<div class="perfil">
 <img class="foto" src="{prefijo}{D["foto"]}" alt="{escape(D["nombre"])}" width="128" height="128">
+<svg class="firma" aria-hidden="true" viewBox="-24 -18 260 260">
+  <mask id="trazo" maskUnits="userSpaceOnUse" x="20" y="28" width="172" height="168" style="mask-type:luminance">
+    <path pathLength="1" fill="none" stroke="white" stroke-width="16" stroke-linecap="round"
+      d="M36 176 C64 182 94 171 100 154 S110 102 112 84 C116 29 53 34 48 66 S94 84 132 85 Q178 86 176 46"/>
+    <!-- Oculta los lados del cruce hasta que llegue el trazo horizontal. -->
+    <g fill="black" transform="rotate(5 112 86)">
+      <rect x="95" y="77" width="11.5" height="18"/>
+      <rect x="117.5" y="77" width="11" height="18"/>
+    </g>
+  </mask>
+  <image href="{prefijo}img/logo-blanco.svg" x="20" y="28" width="172" height="168" mask="url(#trazo)"/>
+</svg>
+<img class="sello" src="{prefijo}{D["logo"]}" alt="" width="44" height="44">
+</div>
 <h1>{escape(D["nombre"])}</h1>
 {selector}
 <p class="bio">{escape(L["bio"])}</p>
